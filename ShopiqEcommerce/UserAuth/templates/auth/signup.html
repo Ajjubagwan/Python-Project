@@ -1,0 +1,129 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+{% block content %}
+        <!-- Start breadcrumb section -->
+        <section class="breadcrumb__section breadcrumb__bg">
+            <div class="container">
+                <div class="row row-cols-1">
+                    <div class="col">
+                        <div class="breadcrumb__content text-center">
+                            <ul class="breadcrumb__content--menu d-flex justify-content-center">
+                                <li class="breadcrumb__content--menu__items"><a href="{% url 'product_list' %}">Home</a></li>
+                                <li class="breadcrumb__content--menu__items"><span>Signup</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End breadcrumb section -->
+        {% comment %} Display the messages {% endcomment %}
+        {% if messages %}
+        <div id="alert-message" class="alert alert-success text-center w-100" role="alert">
+            {% for message in messages %}
+                {{ message }}
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% comment %}  message tag ends here  {% endcomment %}
+        <!-- Start login section  -->
+        <div class="login__section section--padding">
+            <div class="container">
+                <div class="login__section--inner">
+                    <div class="row row-cols-md-1 row-cols-1">
+                        <form method='POST' url={% url 'user_signup' %}>
+                            {% csrf_token %}
+                            <div class="col">
+                                <div class="account__login register">
+                                    <div class="account__login--header mb-25">
+                                        <h2 class="account__login--header__title mb-10">Create an Account</h2>
+                                        <p class="account__login--header__desc">Register here if you are a new customer</p>
+                                    </div>
+                                    <div class="account__login--inner">
+                                        <label>
+                                            <input class="account__login--input" placeholder="First Name" type="text" name='first_name' value={{ form.first_name.value|default:"" }}>
+                                        </label>
+                                        <span class="account__login--forgot">{{ form.first_name.errors|striptags }}</span>
+                                        <label>
+                                            <input class="account__login--input" placeholder="Last Name" type="text" name='last_name' value={{ form.last_name.value|default:"" }}>
+                                        </label>
+                                        <span class="account__login--forgot">{{ form.last_name.errors|striptags }}</span>
+                                        <label>
+                                            <input class="account__login--input" placeholder="Email Addres" name="email" type="email" value={{ form.email.value|default:"" }}>
+                                        </label>
+                                        <span class="account__login--forgot">{{ form.email.errors|striptags }}</span>
+                                        <label>
+                                            <input class="account__login--input" placeholder="Address" type="text" name='address' value={{ form.address.value|default:"" }}>
+                                        </label>
+                                        <span class="account__login--forgot">{{ form.address.errors|striptags }}</span>
+                                        <label>
+                                            <input class="account__login--input" placeholder="Password" name="password" type="password" value={{ form.password.value|default:"" }}>
+                                        </label>
+                                        <span class="account__login--forgot">{{ form.password.errors|striptags }}</span>
+                                        <label>
+                                            <input class="account__login--input" placeholder="Confirm Password" name="confirm_password" type="password" value={{ form.confirm_password.value|default:"" }}>
+                                        </label>
+                                        <span class="account__login--forgot">{{ form.confirm_password.errors|striptags }}</span>
+                                        <button class="account__login--btn primary__btn mb-10" type="submit">Submit & Register</button>
+ 
+                                        <p class="account__login--signup__text">Already have an account?   <a href="{% url 'user_login' %}"><button type="button"><u>Login here</u></button></a></p>
+                                        {% if form.non_field_errors %}
+                                            <div class="alert alert-danger" role="alert">
+                                                {{ form.non_field_errors|striptags }}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>     
+        </div>
+        <!-- End login section  -->
+
+        <!-- Start shipping section -->
+        <section class="shipping__section">
+            <div class="container">
+                <div class="shipping__inner style2 d-flex">
+                    <div class="shipping__items style2 d-flex align-items-center">
+                        <div class="shipping__icon">  
+                            <img src="{% static 'auth/assets/img/other/shipping1.webp' %}" alt="icon-img">
+                        </div>
+                        <div class="shipping__content">
+                            <h2 class="shipping__content--title h3">Free Shipping</h2>
+                            <p class="shipping__content--desc">Free shipping over $100</p>
+                        </div>
+                    </div>
+                    <div class="shipping__items style2 d-flex align-items-center">
+                        <div class="shipping__icon">  
+                            <img src="{% static 'auth/assets/img/other/shipping2.webp" alt="icon-img' %}">
+                        </div>
+                        <div class="shipping__content">
+                            <h2 class="shipping__content--title h3">Support 24/7</h2>
+                            <p class="shipping__content--desc">Contact us 24 hours a day</p>
+                        </div>
+                    </div>
+                    <div class="shipping__items style2 d-flex align-items-center">
+                        <div class="shipping__icon">  
+                            <img src="{% static 'auth/assets/img/other/shipping3.webp' %}" alt="icon-img">
+                        </div>
+                        <div class="shipping__content">
+                            <h2 class="shipping__content--title h3">100% Money Back</h2>
+                            <p class="shipping__content--desc">You have 30 days to Return</p>
+                        </div>
+                    </div>
+                    <div class="shipping__items style2 d-flex align-items-center">
+                        <div class="shipping__icon">  
+                            <img src="{% static 'auth/assets/img/other/shipping4.webp' %}" alt="icon-img">
+                        </div>
+                        <div class="shipping__content">
+                            <h2 class="shipping__content--title h3">Payment Secure</h2>
+                            <p class="shipping__content--desc">We ensure secure payment</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End shipping section -->
+{% endblock %}

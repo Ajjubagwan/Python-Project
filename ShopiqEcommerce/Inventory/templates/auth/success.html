@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success Email Verification</title>
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <style>
+        .card {
+            border: 1px solid #0fad00;
+            border-radius: 10px;
+            box-shadow: 0px 0px 15px -5px #000000;
+            margin-top: 50px;
+            padding: 30px;
+        }
+        .card h2 {
+            color: #0fad00;
+        }
+        .card img {
+            width: 150px;
+            height: auto;
+        }
+        .card p {
+            font-size: 18px;
+            color: #5C5C5C;
+        }
+        .card a {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-sm-8 col-md-6">
+                <div class="card text-center">
+                    <h2>Success</h2>
+                    <h3>Hi {{ user.first_name }},</h3>
+                    <p>Thank you for joining our application! Your email has been successfully verified. You can now access your account and explore all the benefits we offer.</p>
+                    <a href="{% url 'user_login' %}" class="btn btn-success btn-lg">Log in to Your Account</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

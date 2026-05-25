@@ -1,0 +1,1221 @@
+
+<!doctype html>
+{% load static %}
+<html lang="en">
+
+<!-- Mirrored from risingtheme.com/html/demo-partsix/ by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 05 Feb 2025 02:01:35 GMT -->
+<head>
+  <meta charset="utf-8">
+  <title>Shopiq-Ecommerce</title>
+  <meta name="description" content="Morden Bootstrap HTML5 Template">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="shortcut icon" type="image/x-icon" href="{% static 'home/assets/img/favicon.ico' %}">
+    
+   <!-- ======= All CSS Plugins here ======== -->
+  <link rel="stylesheet" href="{% static 'home/assets/css/plugins/swiper-bundle.min.css' %}">
+  <link rel="stylesheet" href="{% static 'home/assets/css/plugins/glightbox.min.css' %}">
+  <link rel="stylesheet" href="{% static 'home/assets/css/plugins/aos.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&amp;display=swap" rel="stylesheet">
+  
+  <!-- Plugin css -->
+  <link rel="stylesheet" href="{% static 'home/assets/css/vendor/bootstrap.min.css' %}">
+
+  <!-- Custom Style CSS -->
+  <link rel="stylesheet" href="{% static 'home/assets/css/style.css' %}">
+
+</head>
+
+<body>
+
+    <!-- Start Offcanvas header menu -->
+    <div class="offcanvas-header" tabindex="-1">
+        <div class="offcanvas__inner">
+            <div class="offcanvas__logo">
+                <a class="offcanvas__logo_link" href="index-2.html">
+                    <img src="{% static 'home/assets/img/logo/nav-log.png' %}" alt="partsix Logo">
+                </a>
+                <button class="offcanvas__close--btn" aria-label="offcanvas close btn">close</button>
+            </div>
+            <nav class="offcanvas__menu">
+                <ul class="offcanvas__menu_ul">
+                    <li class="offcanvas__menu_li">
+                        <a class="offcanvas__menu_item" href="#">Home</a>
+                        <ul class="offcanvas__sub_menu">
+                            <li class="offcanvas__sub_menu_li"><a target="_blank" href="partsix/index.html" class="offcanvas__sub_menu_item">Home One</a></li>
+                            <li class="offcanvas__sub_menu_li"><a target="_blank" href="partsix/index-2.html" class="offcanvas__sub_menu_item">Home Two</a></li>
+                            <li class="offcanvas__sub_menu_li"><a target="_blank" href="partsix/index-3.html" class="offcanvas__sub_menu_item">Home Three</a></li>
+                            <li class="offcanvas__sub_menu_li"><a target="_blank" href="partsix/index-4.html" class="offcanvas__sub_menu_item">Home Four</a></li>
+                            <li class="offcanvas__sub_menu_li"><a target="_blank" href="partsix/index-5.html" class="offcanvas__sub_menu_item">Home Five</a></li>
+                        </ul>
+                    </li>
+                    <li class="offcanvas__menu_li">
+                        <a class="offcanvas__menu_item" href="#">Feartures</a>
+                        <ul class="offcanvas__sub_menu">
+                            <li class="offcanvas__sub_menu_li">
+                                <a href="#" class="offcanvas__sub_menu_item">Column One</a>
+                                <ul class="offcanvas__sub_menu">
+                                    <li class="offcanvas__sub_menu_li"><a class="offcanvas__sub_menu_item" target="_blank" href="partsix/shop.html">Shop Left Sidebar</a></li>
+                                    <li class="offcanvas__sub_menu_li"><a class="offcanvas__sub_menu_item" target="_blank" href="partsix/shop-right-sidebar.html">Shop Right Sidebar</a></li>
+                                    <li class="offcanvas__sub_menu_li"><a class="offcanvas__sub_menu_item" target="_blank" href="partsix/shop-grid.html">Shop Grid</a></li>
+                                    <li class="offcanvas__sub_menu_li"><a class="offcanvas__sub_menu_item" target="_blank" href="partsix/shop-grid-list.html">Shop Grid List</a></li>
+                                    <li class="offcanvas__sub_menu_li"><a class="offcanvas__sub_menu_item" target="_blank" href="partsix/shop-list.html">Shop List</a></li>
+                                </ul>
+                            </li>
+                            <li class="offcanvas__sub_menu_li">
+                                <a href="#" class="offcanvas__sub_menu_item">Column Two</a>
+                                <ul class="offcanvas__sub_menu">
+                                    <li class="offcanvas__sub_menu_li"><a class="offcanvas__sub_menu_item" target="_blank" href="partsix/product-details.html">Standard Product</a></li>
+                                    <li class="offcanvas__sub_menu_li"><a class="offcanvas__sub_menu_item" target="_blank" href="partsix/product-video.html">Video Product</a></li>
+                                    <li class="offcanvas__sub_menu_li"><a class="offcanvas__sub_menu_item" target="_blank" href="partsix/product-details.html">Variable Product</a></li>
+                                    <li class="offcanvas__sub_menu_li"><a class="offcanvas__sub_menu_item" target="_blank" href="partsix/product-left-sidebar.html">Product Left Sidebar</a></li>
+                                    <li class="offcanvas__sub_menu_li"><a class="offcanvas__sub_menu_item" target="_blank" href="partsix/product-gallery.html">Product Gallery</a></li>
+                                </ul>
+                            </li>
+                            <li class="offcanvas__sub_menu_li">
+                                <a href="#" class="offcanvas__sub_menu_item">Column Three</a>
+                                <ul class="offcanvas__sub_menu">
+                                    <li class="offcanvas__sub_menu_li"><a class="offcanvas__sub_menu_item" target="_blank" href="partsix/my-account.html">My Account</a></li>
+                                    <li class="offcanvas__sub_menu_li"><a class="offcanvas__sub_menu_item" target="_blank" href="partsix/my-account-2.html">My Account 2</a></li>
+                                    <li class="offcanvas__sub_menu_li"><a class="offcanvas__sub_menu_item" target="_blank" href="partsix/404.html">404 Page</a></li>
+                                    <li class="offcanvas__sub_menu_li"><a class="offcanvas__sub_menu_item" target="_blank" href="partsix/login.html">Login Page</a></li>
+                                    <li class="offcanvas__sub_menu_li"><a class="offcanvas__sub_menu_item" target="_blank" href="partsix/faq.html">Faq Page</a></li>
+                                </ul>
+                            </li>
+                            <li class="offcanvas__sub_menu_li">
+                                <a href="#" class="offcanvas__sub_menu_item">Column Four</a>
+                                <ul class="offcanvas__sub_menu">
+                                    <li class="offcanvas__sub_menu_li"><a class="offcanvas__sub_menu_item" target="_blank" href="partsix/compare.html">Compare Pages</a></li>
+                                    <li class="offcanvas__sub_menu_li"><a class="offcanvas__sub_menu_item" target="_blank" href="partsix/cart.html">Cart Page</a></li>
+                                    <li class="offcanvas__sub_menu_li"><a class="offcanvas__sub_menu_item" target="_blank" href="partsix/checkout.html">Checkout page</a></li>
+                                    <li class="offcanvas__sub_menu_li"><a class="offcanvas__sub_menu_item" target="_blank" href="partsix/wishlist.html">Wishlist Page</a></li>
+                                    <li class="offcanvas__sub_menu_li"><a class="offcanvas__sub_menu_item" target="_blank" href="partsix/404.html">Error Page</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="offcanvas__menu_li">
+                        <a class="offcanvas__menu_item" target="_blank" href="partsix/faq.html">Faq</a>
+                    </li>
+                    <li class="offcanvas__menu_li">
+                        <a class="offcanvas__menu_item" target="_blank" href="https://hooktheme-doc.netlify.app/html/partsix/">Documentation</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+    <!-- End Offcanvas header menu -->
+
+    <!-- Start header area -->
+    <header class="header__section header__transparent">
+        <div class="main__header">
+            <div class="container-fluid">
+                <div class="main__header--inner position__relative d-flex justify-content-between align-items-center">
+                    <div class="offcanvas__header--menu__open ">
+                        <a class="offcanvas__header--menu__open--btn" href="javascript:void(0)" data-offcanvas>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="ionicon offcanvas__header--menu__open--svg" viewBox="0 0 512 512"><path fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="32" d="M80 160h352M80 256h352M80 352h352"/></svg>
+                            <span class="visually-hidden">Offcanvas Menu Open</span>
+                        </a>
+                    </div>
+                    <!-- <div class="main__logo">
+                        <a class="main__logo--link display-block" target="_blank" href="partsix/index.html"><img class="main__logo--img display-block" src="{% static 'home/assets/img/logo/nav-log.png' %}" alt="logo-img"></a>
+                    </div> -->
+                    <div class="main__logo">
+                        <h1 class="main__logo--title">
+                            <a href="#" class="d-flex align-items-center justify-content-center"
+                            style="border: 2px solid #000; padding: 6px 12px; border-radius: 8px; text-decoration: none; color: #000;">
+                                <i class="fa-solid fa-shop" style="font-size: 24px; color: #000;"></i>
+                                <span style="font-size: 24px; font-weight: 600; margin-left: 8px;">Shop IQ</span>
+                            </a>
+                        </h1>
+                    </div>
+                    <div class="header__menu d-none d-lg-block">
+                        <nav class="header__menu--navigation">
+                            <ul class="d-flex justify-content-center">
+                                <li class="header__menu--items">
+                                    <a class="header__menu--link" target="_blank" href="{% url 'product_list' %}">Home</a>
+                                    <ul class="header__sub--menu">
+                                        <li class="header__sub--menu__items"><a target="_blank" href="partsix/index.html" class="header__sub--menu__link">Home One</a></li>
+                                        <li class="header__sub--menu__items"><a target="_blank" href="partsix/index-2.html" class="header__sub--menu__link">Home Two</a></li>
+                                        <li class="header__sub--menu__items"><a target="_blank" href="partsix/index-3.html" class="header__sub--menu__link">Home Three</a></li>
+                                        <li class="header__sub--menu__items"><a target="_blank" href="partsix/index-4.html" class="header__sub--menu__link">Home Four</a></li>
+                                        <li class="header__sub--menu__items"><a target="_blank" href="partsix/index-5.html" class="header__sub--menu__link">Home Five</a></li>
+                                    </ul>
+                                </li>
+                                <li class="header__menu--items mega__menu--items">
+                                    <a class="header__menu--link" href="#Features">Feartures</a>
+                                    <ul class="header__mega--menu d-flex">
+                                        <li class="header__mega--menu__li">
+                                            <ul class="header__mega--sub__menu">
+                                                <li class="header__mega--sub__menu_li"><a class="header__mega--sub__menu--title" target="_blank" href="partsix/shop.html">Shop Left Sidebar</a></li>
+                                                <li class="header__mega--sub__menu_li"><a class="header__mega--sub__menu--title" target="_blank" href="partsix/shop-right-sidebar.html">Shop Right Sidebar</a></li>
+                                                <li class="header__mega--sub__menu_li"><a class="header__mega--sub__menu--title" target="_blank" href="partsix/shop-grid.html">Shop Grid</a></li>
+                                                <li class="header__mega--sub__menu_li"><a class="header__mega--sub__menu--title" target="_blank" href="partsix/shop-grid-list.html">Shop Grid List</a></li>
+                                                <li class="header__mega--sub__menu_li"><a class="header__mega--sub__menu--title" target="_blank" href="partsix/shop-list.html">Shop List</a></li>
+                                            </ul>
+                                        </li>
+                                        <li class="header__mega--menu__li">
+                                            <ul class="header__mega--sub__menu">
+                                                <li class="header__mega--sub__menu_li"><a class="header__mega--sub__menu--title" target="_blank" href="partsix/product-details.html">Standard Product</a></li>
+                                                <li class="header__mega--sub__menu_li"><a class="header__mega--sub__menu--title" target="_blank" href="partsix/product-video.html">Video Product</a></li>
+                                                <li class="header__mega--sub__menu_li"><a class="header__mega--sub__menu--title" target="_blank" href="partsix/product-details.html">Variable Product</a></li>
+                                                <li class="header__mega--sub__menu_li"><a class="header__mega--sub__menu--title" target="_blank" href="partsix/product-left-sidebar.html">Product Left Sidebar</a></li>
+                                                <li class="header__mega--sub__menu_li"><a class="header__mega--sub__menu--title" target="_blank" href="partsix/product-gallery.html">Product Gallery</a></li>
+                                            </ul>
+                                        </li>
+                                        <li class="header__mega--menu__li">
+                                            <ul class="header__mega--sub__menu">
+                                                <li class="header__mega--sub__menu_li"><a class="header__mega--sub__menu--title" target="_blank" href="partsix/my-account.html">My Account</a></li>
+                                                <li class="header__mega--sub__menu_li"><a class="header__mega--sub__menu--title" target="_blank" href="partsix/my-account-2.html">My Account 2</a></li>
+                                                <li class="header__mega--sub__menu_li"><a class="header__mega--sub__menu--title" target="_blank" href="partsix/404.html">404 Page</a></li>
+                                                <li class="header__mega--sub__menu_li"><a class="header__mega--sub__menu--title" target="_blank" href="partsix/login.html">Login Page</a></li>
+                                                <li class="header__mega--sub__menu_li"><a class="header__mega--sub__menu--title" target="_blank" href="partsix/faq.html">Faq Page</a></li>
+                                            </ul>
+                                        </li>
+                                        <li class="header__mega--menu__li">
+                                            <ul class="header__mega--sub__menu">
+                                                <li class="header__mega--sub__menu_li"><a class="header__mega--sub__menu--title" target="_blank" href="partsix/compare.html">Compare Pages</a></li>
+                                                <li class="header__mega--sub__menu_li"><a class="header__mega--sub__menu--title" target="_blank" href="partsix/cart.html">Cart Page</a></li>
+                                                <li class="header__mega--sub__menu_li"><a class="header__mega--sub__menu--title" target="_blank" href="partsix/checkout.html">Checkout page</a></li>
+                                                <li class="header__mega--sub__menu_li"><a class="header__mega--sub__menu--title" target="_blank" href="partsix/wishlist.html">Wishlist Page</a></li>
+                                                <li class="header__mega--sub__menu_li"><a class="header__mega--sub__menu--title" target="_blank" href="partsix/404.html">Error Page</a></li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li class="header__menu--items">
+                                    <a class="header__menu--link" href="#demos">Demos</a>
+                                </li>
+                                <li class="header__menu--items">
+                                    <a class="header__menu--link" target="_blank" href="https://hooktheme-doc.netlify.app/html/partsix/">Documentation</a>
+                                </li>
+                                <li class="header__menu--items">
+                                    <a class="header__menu--link" href="{% url 'user_signup' %}">SignUp</a>
+                                </li>
+                                {% if request.user.is_authenticated %}
+                                <li class="header__menu--items">
+                                    <a class="header__menu--link" href="{% url 'user_logout' %}">Logout</a>
+                                </li>
+                                {% else %}
+                                <li class="header__menu--items">
+                                    <a class="header__menu--link" href="{% url 'user_login' %}">LogIn</a>
+                                </li>
+                                {% endif %}
+                            </ul>
+                        </nav>
+                    </div>
+                    <a target="_blank" class="purchase__now--btn primary__btn" href="https://themeforest.net/cart/configure_before_adding/36440067?license=regular&amp;size=source">PURCHASE NOW </a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- End header area -->
+    {% comment %} Display the messages {% endcomment %}
+        {% if messages %}
+            <div class="alert alert-success" role="alert">
+                {% for message in messages %}
+                    {{ message }}
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% comment %}  message tag ends here { {% endcomment %}
+    <main class="main__content_wrapper">
+        <section class="hero__section position__relative">
+            <div class="container">
+                <div class="hero__section--inner">
+                    <div class="row align-items-center">
+                        <div class="col-lg-6">
+                            <div class="hero__content" id="funfactId">
+                                <h1 class="hero__content--title" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="100">Auto Parts & Car Accessories Shop HTML Template</h1>
+                                <p class="hero__content--desc" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="200">Partsix Auto Parts & Car Accessories Shop HTML Template is a clean and modern template created for individuals and companies that sell auto parts, car accessories, bike parts online. This template is suitable for startups such as auto parts, car repair, auto shop, automobile, car accessories, tire shop, bike parts, auto spare parts, body shop, automotive, garage and auto mechanic.</p>
+                                <div class="hero__content--btn" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="300">
+                                    <a class="hero__content--btn__link primary__btn" href="#Features">Explore Features</a>
+                                    <a class="hero__content--btn__link btn2 primary__btn" href="#demos">View Demos</a>
+                                </div>
+                                <ul class="pages__count d-flex" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="400">
+                                    <li class="pages__count--list text-center">
+                                        <span class="pages__count--number"><span class="js-counter" data-count="5">5</span>+</span>
+                                        <span class="pages__count--name">HOME PAGES</span>
+                                    </li>
+                                    <li class="pages__count--list text-center">
+                                        <span class="pages__count--number"><span class="js-counter" data-count="12">12</span>+</span>
+                                        <span class="pages__count--name">SHOP PAGES</span>
+                                    </li>
+                                    <li class="pages__count--list text-center">
+                                        <span class="pages__count--number"><span class="js-counter" data-count="5">5</span>+</span>
+                                        <span class="pages__count--name">PRODUCT PAGES</span>
+                                    </li>
+                                    <li class="pages__count--list text-center">
+                                        <span class="pages__count--number"><span class="js-counter" data-count="4">4</span>+</span>
+                                        <span class="pages__count--name">BLOG PAGES</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="hero__thumbnail position__relative fadeInUp">
+                                <img class="hero__thumbnail--shape__bg display-block" src="{% static 'home/assets/img/other/hero-layer-shape.png' %}" alt="hero thumbnail shape img">
+                                <img class="hero__thumbnail--layer__img display-block" data-wow-delay="0.1s" data-wow-duration="1.1s" src="{% static 'home/assets/img/other/hero-layer-img.png' %}" alt="hero thumbnail layer img">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End slider section -->
+
+        <!-- Start features section -->
+        <section class="features__section section--padding">
+            <div class="container-fluid">
+                <div class="section__heading text-center mb-50" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="200">
+                    <h2 class="section__heading--title mb-18">Partsix offers excellent features</h2>
+                    <p class="section__heading--desc">The immense power and unmatched value of eCommerce can <br/> help you increase conversion rates.</p>
+                </div>
+                <div class="features__section--inner style1">
+                    <div class="row row-cols-xl-4 row-cols-lg-3 row-cols-md-3 row-cols-sm-2 row-cols-2 mb--n40">
+                        <div class="col mb-40">
+                            <article class="features__card" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="200">
+                                <div class="features__card--thumbnail border-radius-5 mb-18">
+                                    <img class="features__card--thumbnail__img display-block" src="{% static 'home/assets/img/features/features1.png' %}" alt="Features-img">
+                                </div>
+                                <div class="features__card--content">
+                                    <h3 class="features__card--title mb-10">Mega Menu or sub menu</h3>
+                                    <p class="features__card--desc">A drop-down or mega menu is a set of options that appears only when the user interacts with it, such as by clicking or hovering over it.</p>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col mb-40">
+                            <article class="features__card" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="300">
+                                <div class="features__card--thumbnail border-radius-5 mb-18">
+                                    <img class="features__card--thumbnail__img display-block" src="{% static 'home/assets/img/features/features2.png' %}" alt="Features-img">
+                                </div>
+                                <div class="features__card--content">
+                                    <h3 class="features__card--title mb-10">Quick Shop</h3>
+                                    <p class="features__card--desc">You can easily add to the cart without going to the product single page using the product quick view modal. It's a very nice feature.</p>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col mb-40">
+                            <article class="features__card" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="400">
+                                <div class="features__card--thumbnail border-radius-5 mb-18">
+                                    <img class="features__card--thumbnail__img display-block" src="{% static 'home/assets/img/features/features3.png' %}" alt="Features-img">
+                                </div>
+                                <div class="features__card--content">
+                                    <h3 class="features__card--title mb-10">Product Tabs</h3>
+                                    <p class="features__card--desc">Your sales product will be very helpful to improve the tab. You can easily display product categories using the Products tab.</p>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col mb-40">
+                            <article class="features__card" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="500">
+                                <div class="features__card--thumbnail border-radius-5 mb-18">
+                                    <img class="features__card--thumbnail__img display-block" src="{% static 'home/assets/img/features/features4.png' %}" alt="Features-img">
+                                </div>
+                                <div class="features__card--content">
+                                    <h3 class="features__card--title mb-10">Countdown Deals</h3>
+                                    <p class="features__card--desc">Customers can get significant offers by purchasing a minimum total cart within a limited product countdown timer.</p>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col mb-40">
+                            <article class="features__card" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="600">
+                                <div class="features__card--thumbnail border-radius-5 mb-18">
+                                    <img class="features__card--thumbnail__img display-block" src="{%  static 'home/assets/img/features/features5.png' %}" alt="Features-img">
+                                </div>
+                                <div class="features__card--content">
+                                    <h3 class="features__card--title mb-10">Product Filters</h3>
+                                    <p class="features__card--desc">Product filtering helps your viewers narrow down the specific product they are looking for and find the products they are interested in based on specific features.</p>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col mb-40">
+                            <article class="features__card" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="700">
+                                <div class="features__card--thumbnail border-radius-5 mb-18">
+                                    <img class="features__card--thumbnail__img display-block" src="{% static 'home/assets/img/features/features6.png' %}" alt="Features-img">
+                                </div>
+                                <div class="features__card--content">
+                                    <h3 class="features__card--title mb-10">Cart drawer (Mini cart)</h3>
+                                    <p class="features__card--desc">Mini cart drawer is a mini-cart for eCommerce with many styles, colors, and effects. You can change the quantity of a product and remove it from the cart.</p>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col mb-40">
+                            <article class="features__card" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="800">
+                                <div class="features__card--thumbnail border-radius-5 mb-18">
+                                    <img class="features__card--thumbnail__img display-block" src="{% static 'home/assets/img/features/features7.png' %}" alt="Features-img">
+                                </div>
+                                <div class="features__card--content">
+                                    <h3 class="features__card--title mb-10"> Categories</h3>
+                                    <p class="features__card--desc">You can easily address specific products by category. This will make it easier for a customer to meet his needs. Also, It will help to increase product sales.</p>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col mb-40">
+                            <article class="features__card" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="900">
+                                <div class="features__card--thumbnail border-radius-5 mb-18">
+                                    <img class="features__card--thumbnail__img display-block" src="{% static 'home/assets/img/features/features8.png' %}" alt="Features-img">
+                                </div>
+                                <div class="features__card--content">
+                                    <h3 class="features__card--title mb-10">Product card</h3>
+                                    <p class="features__card--desc">You can display your product with this feature. This is a very important feature. It will really help to enrich the sales.</p>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col mb-40">
+                            <article class="features__card" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="300">
+                                <div class="features__card--thumbnail border-radius-5 mb-18">
+                                    <img class="features__card--thumbnail__img display-block" src="{% static 'home/assets/img/features/features9.png' %}" alt="Features-img">
+                                </div>
+                                <div class="features__card--content">
+                                    <h3 class="features__card--title mb-10">Video Popup</h3>
+                                    <p class="features__card--desc">You can easily advertise by video using this feature. It's really nice feature. It will automatically play after clicking the video button.</p>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col mb-40">
+                            <article class="features__card" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="400">
+                                <div class="features__card--thumbnail border-radius-5 mb-18">
+                                    <img class="features__card--thumbnail__img display-block" src="{% static 'home/assets/img/features/features10.png' %}" alt="Features-img">
+                                </div>
+                                <div class="features__card--content">
+                                    <h3 class="features__card--title mb-10">Shopping cart</h3>
+                                    <p class="features__card--desc">A shopping cart is an important feature of an online store that streamlines the shopping process. You have complete control over adding and removing items, exactly like you would in the real world. It's really important and nice feature</p>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col mb-40">
+                            <article class="features__card" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="500">
+                                <div class="features__card--thumbnail border-radius-5 mb-18">
+                                    <img class="features__card--thumbnail__img display-block" src="{% static 'home/assets/img/features/features11.png' %}" alt="Features-img">
+                                </div>
+                                <div class="features__card--content">
+                                    <h3 class="features__card--title mb-10">Image gallery</h3>
+                                    <p class="features__card--desc">Image galleries will really help you enrich your sales. You can add a photo gallery to promote your sales. This is a very nice feature.</p>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col mb-40">
+                            <article class="features__card" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="600">
+                                <div class="features__card--thumbnail border-radius-5 mb-18">
+                                    <img class="features__card--thumbnail__img display-block" src="{% static 'home/assets/img/features/features12.png' %}" alt="Features-img">
+                                </div>
+                                <div class="features__card--content">
+                                    <h3 class="features__card--title mb-10">Many more features</h3>
+                                    <p class="features__card--desc">partsix offers all kinds of features that are really needed for an eCommerce website.partsix will add more features in the future. This will really help for an eCommerce seller</p>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End features section -->
+
+        <!-- Start template section -->
+        <section class="template__section template__section--bg section--padding" id="demos">
+            <div class="container">
+                <div class="section__heading text-center mb-50" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="200">
+                    <span class="template__page--number">30 <span class="template__page--name">TEMPLATES <span class="template__page--plus">+</span></span></span>
+                    <h2 class="section__heading--title">Pre-defined <br>
+                        Home and Inner pages</h2>
+                </div>
+                <div class="template__section--inner">
+                    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-2 row-cols-2 mb--n40">
+                        <div class="col mb-40" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="300">
+                            <div class="template__card">
+                                <a target="_blank" class="template__card--link" href="partsix/index.html">
+                                    <div class="template__card--thumbnail">
+                                        <img class="template__card--thumbnail__img display-block" src="{% static 'home/assets/img/template/home1.png' %}" alt="template img">
+                                    </div>
+                                    <div class="template__card--content d-flex align-items-center justify-content-between">
+                                        <div class="template__card--content__left">
+                                            <h3 class="template__card--title">Modern</h3>
+                                            <h4 class="template__card--subtitle">Home One</h4>
+                                        </div>
+                                        <span class="template__card--btn primary__btn">Live Demo</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col mb-40" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="300">
+                            <div class="template__card">
+                                <a target="_blank" class="template__card--link" href="partsix/index-2.html">
+                                    <div class="template__card--thumbnail">
+                                        <img class="template__card--thumbnail__img display-block" src="{% static 'home/assets/img/template/home2.png' %}" alt="template img">
+                                    </div>
+                                    <div class="template__card--content d-flex align-items-center justify-content-between">
+                                        <div class="template__card--content__left">
+                                            <h3 class="template__card--title">Classic</h3>
+                                            <h4 class="template__card--subtitle">Home Two</h4>
+                                        </div>
+                                        <span class="template__card--btn primary__btn">Live Demo</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col mb-40" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="400">
+                            <div class="template__card">
+                                <a target="_blank" class="template__card--link" href="partsix/index-3.html">
+                                    <div class="template__card--thumbnail">
+                                        <img class="template__card--thumbnail__img display-block" src="{% static 'home/assets/img/template/home3.png' %}" alt="template img">
+                                    </div>
+                                    <div class="template__card--content d-flex align-items-center justify-content-between">
+                                        <div class="template__card--content__left">
+                                            <h3 class="template__card--title">Essential</h3>
+                                            <h4 class="template__card--subtitle">Home Three</h4>
+                                        </div>
+                                        <span class="template__card--btn primary__btn">Live Demo</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col mb-40" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="400">
+                            <div class="template__card">
+                                <a target="_blank" class="template__card--link" href="partsix/index-4.html">
+                                    <div class="template__card--thumbnail">
+                                        <img class="template__card--thumbnail__img display-block" src="{% static 'home/assets/img/template/home4.png' %}" alt="template img">
+                                    </div>
+                                    <div class="template__card--content d-flex align-items-center justify-content-between">
+                                        <div class="template__card--content__left">
+                                            <h3 class="template__card--title">Clean</h3>
+                                            <h4 class="template__card--subtitle">Home Four</h4>
+                                        </div>
+                                        <span class="template__card--btn primary__btn">Live Demo</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col mb-40" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="400">
+                            <div class="template__card">
+                                <a target="_blank" class="template__card--link" href="partsix/index-5.html">
+                                    <div class="template__card--thumbnail">
+                                        <img class="template__card--thumbnail__img display-block" src="{% static 'home/assets/img/template/home5.png' %}" alt="template img">
+                                    </div>
+                                    <div class="template__card--content d-flex align-items-center justify-content-between">
+                                        <div class="template__card--content__left">
+                                            <h3 class="template__card--title">Vintage</h3>
+                                            <h4 class="template__card--subtitle">Home Five</h4>
+                                        </div>
+                                        <span class="template__card--btn primary__btn">Live Demo</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col mb-40" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="500">
+                            <div class="template__card">
+                                <a  target="_blank" class="template__card--link" href="partsix/shop-grid.html">
+                                    <div class="template__card--thumbnail">
+                                        <img class="template__card--thumbnail__img display-block" src="{% static 'home/assets/img/template/shop-grid.png' %}" alt="template img">
+                                    </div>
+                                    <div class="template__card--content d-flex align-items-center justify-content-between">
+                                        <div class="template__card--content__left">
+                                            <h3 class="template__card--title">Shop Grid</h3>
+                                            <h4 class="template__card--subtitle"> Offcanvas filter</h4>
+                                        </div>
+                                        <span class="template__card--btn primary__btn">Live Demo</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col mb-40" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="600">
+                            <div class="template__card">
+                                <a  target="_blank" class="template__card--link" href="partsix/shop.html">
+                                    <div class="template__card--thumbnail">
+                                        <img class="template__card--thumbnail__img display-block" src="{% static 'home/assets/img/template/shop-left-sidebar.png' %}" alt="template img">
+                                    </div>
+                                    <div class="template__card--content d-flex align-items-center justify-content-between">
+                                        <div class="template__card--content__left">
+                                            <h3 class="template__card--title">Shop Left Sidebar</h3>
+                                            <h4 class="template__card--subtitle"> Sidebar filter</h4>
+                                        </div>
+                                        <span class="template__card--btn primary__btn">Live Demo</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col mb-40" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="700">
+                            <div class="template__card">
+                                <a  target="_blank" class="template__card--link" href="partsix/shop-list.html">
+                                    <div class="template__card--thumbnail">
+                                        <img class="template__card--thumbnail__img display-block" src="{% static 'home/assets/img/template/shop-list.png' %}" alt="template img">
+                                    </div>
+                                    <div class="template__card--content d-flex align-items-center justify-content-between">
+                                        <div class="template__card--content__left">
+                                            <h3 class="template__card--title">Shop List</h3>
+                                        </div>
+                                        <span class="template__card--btn primary__btn">Live Demo</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col mb-40" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="200">
+                            <div class="template__card">
+                                <a  target="_blank" class="template__card--link" href="partsix/product-details.html">
+                                    <div class="template__card--thumbnail">
+                                        <img class="template__card--thumbnail__img display-block" src="{% static 'home/assets/img/template/product-details.png' %}" alt="template img">
+                                    </div>
+                                    <div class="template__card--content d-flex align-items-center justify-content-between">
+                                        <div class="template__card--content__left">
+                                            <h3 class="template__card--title">Product Details</h3>
+                                        </div>
+                                        <span class="template__card--btn primary__btn">Live Demo</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col mb-40" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="300">
+                            <div class="template__card">
+                                <a  target="_blank" class="template__card--link" href="partsix/product-left-sidebar.html">
+                                    <div class="template__card--thumbnail">
+                                        <img class="template__card--thumbnail__img display-block" src="{% static 'home/assets/img/template/product-left-sidebar.png' %}" alt="template img">
+                                    </div>
+                                    <div class="template__card--content d-flex align-items-center justify-content-between">
+                                        <div class="template__card--content__left">
+                                            <h3 class="template__card--title">Product Sidebar</h3>
+                                        </div>
+                                        <span class="template__card--btn primary__btn">Live Demo</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col mb-40" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="400">
+                            <div class="template__card">
+                                <a  target="_blank" class="template__card--link" href="partsix/product-gallery.html">
+                                    <div class="template__card--thumbnail">
+                                        <img class="template__card--thumbnail__img display-block" src="{% static 'home/assets/img/template/product-gallery.png' %}" alt="template img">
+                                    </div>
+                                    <div class="template__card--content d-flex align-items-center justify-content-between">
+                                        <div class="template__card--content__left">
+                                            <h3 class="template__card--title">Product Gallery</h3>
+                                        </div>
+                                        <span class="template__card--btn primary__btn">Live Demo</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col mb-40" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="500">
+                            <div class="template__card">
+                                <a  target="_blank" class="template__card--link" href="partsix/blog.html">
+                                    <div class="template__card--thumbnail">
+                                        <img class="template__card--thumbnail__img display-block" src="{% static 'home/assets/img/template/blog-grid.png' %}" alt="template img">
+                                    </div>
+                                    <div class="template__card--content d-flex align-items-center justify-content-between">
+                                        <div class="template__card--content__left">
+                                            <h3 class="template__card--title">Blog Grid</h3>
+                                        </div>
+                                        <span class="template__card--btn primary__btn">Live Demo</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col mb-40" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="600">
+                            <div class="template__card">
+                                <a  target="_blank" class="template__card--link" href="partsix/blog-left-sidebar.html">
+                                    <div class="template__card--thumbnail">
+                                        <img class="template__card--thumbnail__img display-block" src="{% static 'home/assets/img/template/blog-left-sidebar.png' %}" alt="template img">
+                                    </div>
+                                    <div class="template__card--content d-flex align-items-center justify-content-between">
+                                        <div class="template__card--content__left">
+                                            <h3 class="template__card--title">Blog Left Sidebar</h3>
+                                        </div>
+                                        <span class="template__card--btn primary__btn">Live Demo</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col mb-40" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="700">
+                            <div class="template__card">
+                                <a  target="_blank" class="template__card--link" href="partsix/blog-details.html">
+                                    <div class="template__card--thumbnail">
+                                        <img class="template__card--thumbnail__img display-block" src="{% static 'home/assets/img/template/blog-details.png' %}" alt="template img">
+                                    </div>
+                                    <div class="template__card--content d-flex align-items-center justify-content-between">
+                                        <div class="template__card--content__left">
+                                            <h3 class="template__card--title">Blog Details</h3>
+                                        </div>
+                                        <span class="template__card--btn primary__btn">Live Demo</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col mb-40" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="200">
+                            <div class="template__card">
+                                <a  target="_blank" class="template__card--link" href="partsix/about.html">
+                                    <div class="template__card--thumbnail">
+                                        <img class="template__card--thumbnail__img display-block" src="{% static 'home/assets/img/template/about-us.png' %}" alt="template img">
+                                    </div>
+                                    <div class="template__card--content d-flex align-items-center justify-content-between">
+                                        <div class="template__card--content__left">
+                                            <h3 class="template__card--title">About Us</h3>
+                                        </div>
+                                        <span class="template__card--btn primary__btn">Live Demo</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col mb-40" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="300">
+                            <div class="template__card">
+                                <a  target="_blank" class="template__card--link" href="partsix/contact.html">
+                                    <div class="template__card--thumbnail">
+                                        <img class="template__card--thumbnail__img display-block" src="{% static 'home/assets/img/template/contact-us.png' %}" alt="template img">
+                                    </div>
+                                    <div class="template__card--content d-flex align-items-center justify-content-between">
+                                        <div class="template__card--content__left">
+                                            <h3 class="template__card--title">Contact Us</h3>
+                                        </div>
+                                        <span class="template__card--btn primary__btn">Live Demo</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col mb-40" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="400">
+                            <div class="template__card">
+                                <a  target="_blank" class="template__card--link" href="partsix/login.html">
+                                    <div class="template__card--thumbnail">
+                                        <img class="template__card--thumbnail__img display-block" src="{% static 'home/assets/img/template/login-page.png' %}" alt="template img">
+                                    </div>
+                                    <div class="template__card--content d-flex align-items-center justify-content-between">
+                                        <div class="template__card--content__left">
+                                            <h3 class="template__card--title">Login Page</h3>
+                                        </div>
+                                        <span class="template__card--btn primary__btn">Live Demo</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col mb-40" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="400">
+                            <div class="template__card">
+                                <a  target="_blank" class="template__card--link" href="partsix/portfolio.html">
+                                    <div class="template__card--thumbnail">
+                                        <img class="template__card--thumbnail__img display-block" src="{% static 'home/assets/img/template/portfolio.png' %}" alt="template img">
+                                    </div>
+                                    <div class="template__card--content d-flex align-items-center justify-content-between">
+                                        <div class="template__card--content__left">
+                                            <h3 class="template__card--title">Portfolio</h3>
+                                        </div>
+                                        <span class="template__card--btn primary__btn">Live Demo</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col mb-40" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="500">
+                            <div class="template__card">
+                                <a  target="_blank" class="template__card--link" href="partsix/cart.html">
+                                    <div class="template__card--thumbnail">
+                                        <img class="template__card--thumbnail__img display-block" src="{% static 'home/assets/img/template/cart-page.png' %}" alt="template img">
+                                    </div>
+                                    <div class="template__card--content d-flex align-items-center justify-content-between">
+                                        <div class="template__card--content__left">
+                                            <h3 class="template__card--title">Cart Page</h3>
+                                        </div>
+                                        <span class="template__card--btn primary__btn">Live Demo</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col mb-40" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="600">
+                            <div class="template__card">
+                                <a  target="_blank" class="template__card--link" href="partsix/checkout.html">
+                                    <div class="template__card--thumbnail">
+                                        <img class="template__card--thumbnail__img display-block" src="{% static 'home/assets/img/template/checkout.png' %}" alt="template img">
+                                    </div>
+                                    <div class="template__card--content d-flex align-items-center justify-content-between">
+                                        <div class="template__card--content__left">
+                                            <h3 class="template__card--title">Checkout Page</h3>
+                                        </div>
+                                        <span class="template__card--btn primary__btn">Live Demo</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col mb-40" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="600">
+                            <div class="template__card">
+                                <a  target="_blank" class="template__card--link" href="partsix/wishlist.html">
+                                    <div class="template__card--thumbnail">
+                                        <img class="template__card--thumbnail__img display-block" src="{% static 'home/assets/img/template/wishlist-page.png' %}" alt="template img">
+                                    </div>
+                                    <div class="template__card--content d-flex align-items-center justify-content-between">
+                                        <div class="template__card--content__left">
+                                            <h3 class="template__card--title">Wishlist Page</h3>
+                                        </div>
+                                        <span class="template__card--btn primary__btn">Live Demo</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col mb-40" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="600">
+                            <div class="template__card">
+                                <a  target="_blank" class="template__card--link" href="partsix/compare.html">
+                                    <div class="template__card--thumbnail">
+                                        <img class="template__card--thumbnail__img display-block" src="{% static 'home/assets/img/template/compare.png' %}" alt="template img">
+                                    </div>
+                                    <div class="template__card--content d-flex align-items-center justify-content-between">
+                                        <div class="template__card--content__left">
+                                            <h3 class="template__card--title">Compare Page</h3>
+                                        </div>
+                                        <span class="template__card--btn primary__btn">Live Demo</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col mb-40" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="600">
+                            <div class="template__card">
+                                <a  target="_blank" class="template__card--link" href="partsix/my-account.html">
+                                    <div class="template__card--thumbnail">
+                                        <img class="template__card--thumbnail__img display-block" src="{% static 'home/assets/img/template/my-account.png' %}" alt="template img">
+                                    </div>
+                                    <div class="template__card--content d-flex align-items-center justify-content-between">
+                                        <div class="template__card--content__left">
+                                            <h3 class="template__card--title">My Account</h3>
+                                        </div>
+                                        <span class="template__card--btn primary__btn">Live Demo</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col mb-40" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="700">
+                            <div class="template__card">
+                                <a  target="_blank" class="template__card--link" href="partsix/404.html">
+                                    <div class="template__card--thumbnail">
+                                        <img class="template__card--thumbnail__img display-block" src="{% static 'home/assets/img/template/error-404.png' %}" alt="template img">
+                                    </div>
+                                    <div class="template__card--content d-flex align-items-center justify-content-between">
+                                        <div class="template__card--content__left">
+                                            <h3 class="template__card--title">Error 404</h3>
+                                        </div>
+                                        <span class="template__card--btn primary__btn">Live Demo</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End template section -->
+
+        <!-- Start elementor section -->
+        <section class="elementor__section section--padding position__relative">
+            <div class="container">
+                <div class="elementor__section--inner d-flex align-items-center">
+                    <div class="elementor__widget--content" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="300">
+                        <span class="elementor__widget--number position__relative">5 <span class="elementor__widget--number__plus">+</span></span>
+                        <h2 class="elementor__widget--title"> Shop Layouts </h2>    
+                    </div>
+                    <div class="elementor__widget--sidebar elementor__sidebar--bg border-radius-5" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="300">
+                        <div class="elementor__widget--swiper swiper">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide">
+                                    <div class="elementor__widget--thumbnail">
+                                        <a target="_blank" class="elementor__widget--thumbnail__link display-block" href="partsix/shop.html"><img class="elementor__widget--thumbnail__img display-block" src="home/assets/img/other/shop-layouts.png" alt="Modern Shop">
+                                            <h3 class="elementor__feature--title">Shop left sidebar</h3>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="elementor__widget--thumbnail">
+                                        <a target="_blank" class="elementor__widget--thumbnail__link display-block" href="partsix/shop-right-sidebar.html"><img class="elementor__widget--thumbnail__img display-block" src="home/assets/img/other/shop-layouts2.png" alt="Modern Shop">
+                                            <h3 class="elementor__feature--title">Shop right sidebar</h3>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="elementor__widget--thumbnail">
+                                        <a target="_blank" class="elementor__widget--thumbnail__link display-block" href="partsix/shop-list.html"><img class="elementor__widget--thumbnail__img display-block" src="home/assets/img/other/shop-layouts3.png" alt="Modern Shop">
+                                            <h3 class="elementor__feature--title">Shop list</h3>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="elementor__widget--thumbnail">
+                                        <a target="_blank" class="elementor__widget--thumbnail__link display-block" href="partsix/shop-grid.html"><img class="elementor__widget--thumbnail__img display-block" src="home/assets/img/other/shop-layouts4.png" alt="Modern Shop">
+                                            <h3 class="elementor__feature--title">Shop without sidebar</h3>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="elementor__widget--thumbnail">
+                                        <a target="_blank" class="elementor__widget--thumbnail__link display-block" href="partsix/shop-grid-list.html"><img class="elementor__widget--thumbnail__img display-block" src="home/assets/img/other/shop-layouts5.png" alt="Modern Shop">
+                                            <h3 class="elementor__feature--title">Shop without sidebar list</h3>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="swiper__nav--btn swiper-button-next">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class=" -chevron-right"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            </div>
+                            <div class="swiper__nav--btn swiper-button-prev">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class=" -chevron-left"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <img class="elementor__shape--img" src="home/assets/img/other/elementor-shape.png" alt="elementor shape">
+        </section>
+        <!-- End elementor section -->
+
+        <!-- Start elementor section -->
+        <section class="elementor__section elementor__bg section--padding">
+            <div class="container">
+                <div class="elementor__section--inner d-flex align-items-center">
+                    <div class="elementor__widget--sidebar" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="300">
+                        <div class="elementor__widget--thumbnail">
+                            <a target="_blank" class="elementor__widget--thumbnail__link display-block" href="partsix/product-details.html"><img class="elementor__widget--thumbnail__img display-block" src="home/assets/img/other/product-layouts.png" alt="Single product"></a>
+                        </div>
+                    </div>
+                    <div class="elementor__widget--content right" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="300">
+                        <span class="elementor__widget--number position__relative">4 <span class="elementor__widget--number__plus">+</span></span>
+                        <h2 class="elementor__widget--title"> Single Product <br> Layout</h2>    
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End elementor section -->
+
+        <!-- Start elementor section -->
+        <section class="elementor__section elementor__bg2">
+            <div class="container">
+                <div class="elementor__section--step section--padding">
+                    <div class="section__heading text-center mb-50" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="200">
+                        <h2 class="section__heading--title mb-15">Multiple Headers options</h2>
+                    </div>
+                    <div class="elementor__section--inner d-flex align-items-center">
+                        <div class="elementor__widget--content" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="300">
+                            <span class="elementor__widget--number position__relative">04 <span class="elementor__widget--number__plus">+</span></span>
+                            <h2 class="elementor__widget--title mb-15"> Multiple Headers <br> Layout</h2>  
+                        </div>
+                        <div class="elementor__widget--sidebar" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="300">
+                            <div class="elementor__widget--thumbnail headers__options--bg">
+                                <div class="row row-cols-2">
+                                    <div class="col mb-25">
+                                        <div class="elementor__widget--thumbnail__list">
+                                            <img class="elementor__widget--thumbnail__img display-block" src="{% static 'home/assets/img/other/header1.png' %}" alt="Headers option">
+                                        </div>
+                                    </div>
+                                    <div class="col mb-25">
+                                        <div class="elementor__widget--thumbnail__list">
+                                            <img class="elementor__widget--thumbnail__img display-block" src="{% static 'home/assets/img/other/header2.png' %}" alt="Headers option">
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="elementor__widget--thumbnail__list">
+                                            <img class="elementor__widget--thumbnail__img display-block" src="{% static 'home/assets/img/other/header3.png' %}" alt="Headers option">
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="elementor__widget--thumbnail__list">
+                                            <img class="elementor__widget--thumbnail__img display-block" src="{% static 'home/assets/img/other/header4.png' %}" alt="Headers option">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="elementor__section--step section--padding pt-0">
+                    <div class="section__heading text-center mb-50" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="200">
+                        <h2 class="section__heading--title mb-15">Multiple Footer options</h2>
+                    </div>
+                    <div class="elementor__section--inner d-flex align-items-center">
+                        <div class="elementor__widget--sidebar" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="300">
+                            <div class="elementor__widget--thumbnail footer__options--bg">
+                                <div class="row row-cols-2">
+                                    <div class="col mb-25">
+                                        <div class="elementor__widget--thumbnail__list">
+                                            <img class="elementor__widget--thumbnail__img display-block" src="{% static 'home/assets/img/other/footer-layouts1.png' %}" alt="footer option">
+                                        </div>
+                                    </div>
+                                    <div class="col mb-25">
+                                        <div class="elementor__widget--thumbnail__list">
+                                            <img class="elementor__widget--thumbnail__img display-block" src="{% static 'home/assets/img/other/footer-layouts2.png' %}" alt="footer option">
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="elementor__widget--thumbnail__list">
+                                            <img class="elementor__widget--thumbnail__img display-block" src="{% static 'home/assets/img/other/footer-layouts4.png' %}" alt="footer option">
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="elementor__widget--thumbnail__list">
+                                            <img class="elementor__widget--thumbnail__img display-block" src="{% static 'home/assets/img/other/footer-layouts3.png' %}" alt="footer option">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="elementor__widget--content right" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="300">
+                            <span class="elementor__widget--number position__relative">04 <span class="elementor__widget--number__plus">+</span></span>
+                            <h2 class="elementor__widget--title mb-15"> Multiple Footer <br> Layouts</h2> 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End elementor section -->
+
+        <!-- Start features section -->
+        <section class="features__section section--padding" id="Features">
+            <div class="container">
+                <div class="section__heading text-center mb-50" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="200">
+                    <h2 class="section__heading--title mb-18">Core Features</h2>
+                    <p class="section__heading--desc">Features that a standard template should include</p>
+                </div>
+                <div class="features__section--inner core__features--inner" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="400">
+                    <div class="row row-cols-xl-4 row-cols-lg-4 row-cols-md-3 row-cols-2 mb--n30">
+                        <div class="col mb-30">
+                            <article class="core__features text-center border-radius-10">
+                                <span class="core__features--icon">
+                                    <img src="{% static 'home/assets/img/icon/javasript.gif' %}" alt="vanilla javascript">
+
+                                </span>
+                                <h3 class="core__features--title">Vanilla JavaScript</h3>
+                                <p class="core__features--desc m-0">We used Vanilla JavaScript. No jQuery dependencies. It is a really strong feature to get the best performance.</p>
+                            </article>
+                        </div>
+                        <div class="col mb-30">
+                            <article class="core__features text-center border-radius-10">
+                                <span class="core__features--icon">
+                                    <img src="{% static 'home/assets/img/icon/html.gif' %}" alt="Html">
+                                </span>
+                               <h3 class="core__features--title">HTML5</h3>
+                               <p class="core__features--desc m-0">HTML5 improved the code structure, Also helped you with many more features and tags like cross-browser compatibility,  and much more.</p>
+                            </article>
+                        </div>
+                        <div class="col mb-30">
+                            <article class="core__features text-center border-radius-10">
+                                <span class="">
+                                    <img src="{% static 'home/assets/img/icon/code.png' %}" alt="BEM CODE">
+                                </span>
+                                <h3 class="core__features--title">BEM</h3>
+                                <p class="core__features--desc m-0">BEM — Block Element Modifier is a methodology that helps you to create reusable components and code sharing in front-end development.</p>
+                            </article>
+                        </div>
+                        <div class="col mb-30">
+                            <article class="core__features text-center border-radius-10">
+                                <span class="">
+                                    <img src="{% static 'home/assets/img/icon/sass.png' %}" alt="sass code">
+                                </span>
+                               <h3 class="core__features--title">SASS/SCSS</h3>
+                               <p class="core__features--desc m-0">Sass helps you write clean, simple, and minimal CSS in a programming construction. It has less code so you can write CSS faster.</p>
+                            </article>
+                        </div>
+                        <div class="col mb-30">
+                            <article class="core__features text-center border-radius-10">
+                                <span class="w-48">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 300 300" class="h-32 w-32 flex-shrink-0 rounded-full lg:h-40 lg:w-40"><g fill="none" fill-rule="evenodd"><circle cx="150" cy="150" r="150" fill="#FFF"></circle><path fill="#6332F6" fill-rule="nonzero" d="M190.2 200.9c0-5.4-1.05-10.05-3.15-13.95-2.1-3.9-4.95-7.4-8.55-10.5-3.6-3.1-7.9-5.9-12.9-8.4s-10.4-5.15-16.2-7.95c-6.8-3.2-13.65-6.6-20.55-10.2-6.9-3.6-13.1-7.8-18.6-12.6-5.5-4.8-9.95-10.35-13.35-16.65-3.4-6.3-5.1-13.65-5.1-22.05 0-7 1.3-13.95 3.9-20.85 2.6-6.9 6.4-13.05 11.4-18.45s11.25-9.8 18.75-13.2c7.5-3.4 16.25-5.1 26.25-5.1 7.4 0 14.25.95 20.55 2.85 6.3 1.9 11.95 4.35 16.95 7.35s9.4 6.3 13.2 9.9c3.8 3.6 6.9 7.1 9.3 10.5l-18.9 15.3c-1.8-2.6-4.05-5.2-6.75-7.8-2.7-2.6-5.8-4.95-9.3-7.05-3.5-2.1-7.35-3.8-11.55-5.1-4.2-1.3-8.7-1.95-13.5-1.95-5.8 0-10.85.9-15.15 2.7-4.3 1.8-7.95 4.2-10.95 7.2-3 3-5.25 6.45-6.75 10.35S117 93.1 117 97.1c0 5 1.1 9.35 3.3 13.05 2.2 3.7 5.3 7.15 9.3 10.35 4 3.2 8.9 6.3 14.7 9.3 5.8 3 12.3 6.1 19.5 9.3 8 3.6 15.25 7.35 21.75 11.25 6.5 3.9 12 8.15 16.5 12.75s7.95 9.8 10.35 15.6c2.4 5.8 3.6 12.6 3.6 20.4 0 9.2-1.65 17.45-4.95 24.75-3.3 7.3-7.85 13.5-13.65 18.6-5.8 5.1-12.65 9-20.55 11.7-7.9 2.7-16.35 4.05-25.35 4.05s-17.1-1.25-24.3-3.75c-7.2-2.5-13.6-5.8-19.2-9.9-5.6-4.1-10.4-8.8-14.4-14.1-4-5.3-7.2-10.65-9.6-16.05l21-12.6c1.8 4.2 4.15 8.25 7.05 12.15 2.9 3.9 6.25 7.35 10.05 10.35 3.8 3 8.15 5.4 13.05 7.2 4.9 1.8 10.25 2.7 16.05 2.7 5 0 9.85-.7 14.55-2.1 4.7-1.4 8.85-3.5 12.45-6.3 3.6-2.8 6.5-6.25 8.7-10.35 2.2-4.1 3.3-8.95 3.3-14.55z"></path></g></svg>
+                                </span>
+                                <h3 class="core__features--title">Swiper Slider</h3>
+                                <p class="core__features--desc m-0">Swiper is the most modern free mobile touch slider with hardware quick conversion and amazing native behavior.</p>
+                            </article>
+                        </div>
+                        <div class="col mb-30">
+                            <article class="core__features text-center border-radius-10">
+                                <span class="">
+                                    <img src="{% static 'home/assets/img/icon/boostrap.png' %}" alt="Bootstrap">
+                                </span>
+                                <h3 class="core__features--title">Bootstrap V.5</h3>
+                                <p class="core__features--desc m-0">We've only include the CSS bootstrap grid layout to get better performance. But you can include any element if you want.</p>
+                            </article>
+                        </div>
+                        <div class="col mb-30">
+                            <article class="core__features text-center border-radius-10">
+                                <span class="">
+                                    <img src="{% static 'home/assets/img/icon/w3c.png' %}" alt="W3C validation">
+                                </span>
+                               <h3 class="core__features--title">W3C Validation</h3>
+                               <p class="core__features--desc m-0">We tested the W3C verification code. Also, we tested the accessibility of light. It will perform really high.</p>
+                            </article>
+                        </div>
+                        <div class="col mb-30">
+                            <article class="core__features text-center border-radius-10">
+                                <span class="custom__icon--width">
+                                    <img src="{% static 'home/assets/img/icon/google_fonts.png' %}" alt="Google fonts">
+                                </span>
+                               <h3 class="core__features--title">Google fonts</h3>
+                               <p class="core__features--desc m-0">Google Fonts is a library of font embedding services. This comprises font families that are free or open source.</p>
+                            </article>
+                        </div>
+                        <div class="col mb-30">
+                            <article class="core__features text-center border-radius-10">
+                                <span class="custom__icon--width">
+                                    <img src="{% static 'home/assets/img/icon/seo.png' %}" alt="Google fonts">
+                                </span>
+                               <h3 class="core__features--title">SEO Optimized</h3>
+                               <p class="core__features--desc m-0">SEO stands for search engine optimization, and it is the act of optimizing your website so that it appears more organically for specific search searches.</p>
+                            </article>
+                        </div>
+                        <div class="col mb-30">
+                            <article class="core__features text-center border-radius-10">
+                                <span class="custom__icon--width2">
+                                    <img src="{% static 'home/assets/img/icon/lighthouse.png' %}" alt="lighthouse">
+                                </span>
+                               <h3 class="core__features--title">Lighthouse Performance</h3>
+                               <p class="core__features--desc m-0">partsix results in better performance (80+), accessibility(100%) and SEO(100%).The higher your lighthouse score, the more visible your website will be in search engines.</p>
+                            </article>
+                        </div>
+                        <div class="col mb-30">
+                            <article class="core__features text-center border-radius-10">
+                                <span class="custom__icon--width">
+                                    <img src="{% static 'home/assets/img/icon/responsive.png' %}" alt="Responsive design">
+                                </span>
+                               <h3 class="core__features--title">Responsive Design</h3>
+                               <p class="core__features--desc m-0">Fuera is highly responsive design, which is a graphic user interface design approach used to create content that adjusts smoothly to various screen sizes. </p>
+                            </article>
+                        </div>
+                        <div class="col mb-30">
+                            <article class="core__features text-center border-radius-10">
+                                <span class="custom__icon--width">
+                                    <img src="{% static 'home/assets/img/icon/document.png' %}" alt="documentation">
+                                </span>
+                               <h3 class="core__features--title">Well Documenation</h3>
+                               <p class="core__features--desc m-0">partsix has good documentation. It really helps to customize this template.</p>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End features section -->
+
+        <!-- Start elementor section -->
+        <section class="elementor__section elementor__bg3 section--padding">
+            <div class="container">
+                <div class="elementor__section--inner d-flex align-items-center">
+                    <div class="elementor__widget--sidebar style5" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="300">
+                        <div class="elementor__widget--thumbnail">
+                            <img class="elementor__widget--thumbnail__img display-block" src="{% static 'home/assets/img/other/logo-built.png' %}" alt="Single product">
+                        </div>
+                    </div>
+                    <div class="elementor__widget--content style5 right" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="300">
+                        <h2 class="elementor__widget--title mb-25">Partsix is fastest HTML5 Template</h2>   
+                        <p class="elementor__widget--desc mb-30">partsix results in better performance (80+), accessibility(100%) and SEO(100%).The higher your lighthouse score, the more visible your website will be in search engines.
+                        </p> 
+                        <a class="elementor__widget--btn primary__btn" href="#">Discover Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End elementor section -->
+
+        <!-- Start elementor section -->
+        <section class="elementor__section section--padding position__relative">
+            <div class="container">
+                <div class="elementor__section--inner d-flex align-items-center">
+                    <div class="elementor__widget--content" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="300">
+                        <h2 class="elementor__widget--title mb-25"> Partsix is the fully <br>
+                            Responsive Design</h2>   
+                        <p class="elementor__widget--desc mb-30">Partsix is highly responsive design, which is a graphic user interface design approach used to create content that adjusts smoothly to various screen sizes.</p> 
+                        <a target="_blank" class="elementor__widget--btn primary__btn" href="partsix/index.html">Discover Now</a> 
+                    </div>
+                    <div class="elementor__widget--sidebar elementor__sidebar--style2 d-flex align-items-center" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="300">
+                        <div class="elementor__widget--mobail">
+                            <div class="elementor__widget--mobail__swiper swiper">
+                                <div class="swiper-wrapper">
+                                    <div class="swiper-slide">
+                                        <div class="elementor__widget--thumbnail elementor__thumb--slider">
+                                            <a target="_blank" class="elementor__widget--thumbnail__link display-block" href="partsix/index.html"><img class="elementor__widget--thumbnail__img display-block" src="home/assets/img/other/mobail-layouts.png" alt="Modern Shop"></a>
+                                        </div>
+                                    </div>
+                                    <div class="swiper-slide">
+                                        <div class="elementor__widget--thumbnail elementor__thumb--slider">
+                                            <a target="_blank" class="elementor__widget--thumbnail__link display-block" href="partsix/index-2.html"><img class="elementor__widget--thumbnail__img display-block" src="home/assets/img/other/mobail-layouts2.png" alt="Modern Shop"></a>
+                                        </div>
+                                    </div>
+                                    <div class="swiper-slide">
+                                        <div class="elementor__widget--thumbnail elementor__thumb--slider">
+                                            <a target="_blank" class="elementor__widget--thumbnail__link display-block" href="partsix/index-3.html"><img class="elementor__widget--thumbnail__img display-block" src="home/assets/img/other/mobail-layouts3.png" alt="Modern Shop"></a>
+                                        </div>
+                                    </div>
+                                    <div class="swiper-slide">
+                                        <div class="elementor__widget--thumbnail elementor__thumb--slider">
+                                            <a target="_blank" class="elementor__widget--thumbnail__link display-block" href="partsix/index-4.html"><img class="elementor__widget--thumbnail__img display-block" src="home/assets/img/other/mobail-layouts4.png" alt="Modern Shop"></a>
+                                        </div>
+                                    </div>
+                                    <div class="swiper-slide">
+                                        <div class="elementor__widget--thumbnail elementor__thumb--slider">
+                                            <a target="_blank" class="elementor__widget--thumbnail__link display-block" href="partsix/index-5.html"><img class="elementor__widget--thumbnail__img display-block" src="home/assets/img/other/mobail-layouts5.png" alt="Modern Shop"></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="elementor__widget--desktop">
+                            <div class="elementor__widget--desktop__swiper swiper">
+                                <div class="swiper-wrapper">
+                                    <div class="swiper-slide">
+                                        <div class="elementor__widget--thumbnail elementor__thumb--slider">
+                                            <a target="_blank" class="elementor__widget--thumbnail__link display-block" href="partsix/index.html"><img class="elementor__widget--thumbnail__img display-block" src="home/assets/img/other/desktop-layouts.png" alt="Modern Shop"></a>
+                                        </div>
+                                    </div>
+                                    <div class="swiper-slide">
+                                        <div class="elementor__widget--thumbnail elementor__thumb--slider">
+                                            <a target="_blank" class="elementor__widget--thumbnail__link display-block" href="partsix/index-2.html"><img class="elementor__widget--thumbnail__img display-block" src="home/assets/img/other/desktop-layouts2.png" alt="Modern Shop"></a>
+                                        </div>
+                                    </div>
+                                    <div class="swiper-slide">
+                                        <div class="elementor__widget--thumbnail elementor__thumb--slider">
+                                            <a target="_blank" class="elementor__widget--thumbnail__link display-block" href="partsix/index-3.html"><img class="elementor__widget--thumbnail__img display-block" src="home/assets/img/other/desktop-layouts3.png" alt="Modern Shop"></a>
+                                        </div>
+                                    </div>
+                                    <div class="swiper-slide">
+                                        <div class="elementor__widget--thumbnail elementor__thumb--slider">
+                                            <a target="_blank" class="elementor__widget--thumbnail__link display-block" href="partsix/index-4.html"><img class="elementor__widget--thumbnail__img display-block" src="home/assets/img/other/desktop-layouts4.png" alt="Modern Shop"></a>
+                                        </div>
+                                    </div>
+                                    <div class="swiper-slide">
+                                        <div class="elementor__widget--thumbnail elementor__thumb--slider">
+                                            <a target="_blank" class="elementor__widget--thumbnail__link display-block" href="partsix/index-5.html"><img class="elementor__widget--thumbnail__img display-block" src="home/assets/img/other/desktop-layouts5.png" alt="Modern Shop"></a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper__nav--btn style2 swiper-button-next">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class=" -chevron-right"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                                </div>
+                                <div class="swiper__nav--btn style2 swiper-button-prev">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class=" -chevron-left"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <img class="elementor__shape--img" src="{% static 'home/assets/img/other/elementor-shape.png' %}" alt="elementor shape">
+        </section>
+        <!-- End elementor section -->
+
+    </main>
+
+    <!-- Start footer section -->
+    <footer class="footer__section footer__bg section--padding">
+        <div class="container">
+            <div class="footer__content text-center" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="200">
+                <div class="footer__logo">
+                    <a class="footer__logo--link display-block" target="_blank" href="partsix/index.html"><img class="footer__logo--img display-block" src="home/assets/img/logo/nav-log.png" alt="footer logo"></a>
+                </div>
+                <h2 class="footer__content--title mb-50">Purchase Partsix & Build Your Awesome <br> Website Now</h2>
+                <a target="_blank" class="footer__content--btn primary__btn" href="https://themeforest.net/cart/configure_before_adding/36440067?license=regular&amp;size=source">PURCHASE NOW </a>
+            </div>
+        </div>
+    </footer>
+    <!-- End footer section -->
+
+
+    <!-- Scroll top bar -->
+    <button aria-label="scroll top btn" id="scroll__top"><svg xmlns="http://www.w3.org/2000/svg" class="ionicon" viewBox="0 0 512 512"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="48" d="M112 244l144-144 144 144M256 120v292"/></svg></button>
+    
+  <!-- All Script JS Plugins here  -->
+  <script src="{% static 'home/assets/js/vendor/popper.js' %}" defer="defer"></script>
+  <script src="{% static 'home/assets/js/vendor/bootstrap.min.js' %}" defer="defer"></script>
+  <script src="{% static 'home/assets/js/plugins/swiper-bundle.min.js' %}"></script>
+  <script src="{% static 'home/assets/js/plugins/glightbox.min.js' %}"></script>
+  <script src="{% static 'home/assets/js/plugins/aos.js' %}"></script>
+
+  <!-- Customscript js -->
+  <script src="{% static 'home/assets/js/script.js' %}"></script>
+
+</body>
+
+<!-- Mirrored from risingtheme.com/html/demo-partsix/ by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 05 Feb 2025 02:02:57 GMT -->
+</html>
+
+

@@ -1,0 +1,339 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+{% load humanize %}
+{% block content %}
+        <!-- Start breadcrumb section -->
+        <section class="breadcrumb__section breadcrumb__bg">
+            <div class="container">
+                <div class="row row-cols-1">
+                    <div class="col">
+                        <div class="breadcrumb__content text-center">
+                            <ul class="breadcrumb__content--menu d-flex justify-content-center">
+                                <li class="breadcrumb__content--menu__items"><a href="{% url 'product_list' %}">Home</a></li>
+                                <li class="breadcrumb__content--menu__items"><span>Address Details</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End breadcrumb section -->
+        {% comment %} Display the messages {% endcomment %}
+        {% if messages %}
+        <div id="alert-message" class="alert alert-success text-center w-100" role="alert">
+            {% for message in messages %}
+                {{ message }}
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% comment %}  message tag ends here  {% endcomment %}
+
+
+        
+
+
+    <!-- Start login section  -->
+    <div class="login__section section--padding">
+        <div class="container">
+            <form method="POST" id="address-form">
+                {% csrf_token %}
+                <div class="login__section--inner">
+                    <div class="row row-cols-md-2 row-cols-1">
+                        <!-- Billing Address -->
+                        <div class="col">
+                            <div class="account__login">
+                                <div class="account__login--header mb-25">
+                                    <h2 class="account__login--header__title mb-10">Billing Address</h2>
+                                    <p class="account__login--header__desc">Fill your billing address here</p>
+                                </div>
+                                <div class="account__login--inner">
+                                    <input type="hidden" name="product_id" id="product-id" value="{{ product_id }}">
+                                    <input type="hidden" name="color_id" id="color-id" value="{{ color_id }}">
+                                    <input type="hidden" name="size_id" id="size-id" value="{{ size_id }}">
+                                    <input type="hidden" name="quantity" id="quantity" value="{{ quantity }}">
+                                    <input type="hidden" name="product_name" id="product_name" value="{{ product_name }}">
+                                    <input type="hidden" name="checkout_cart_items" id="checkout_cart_items" value="{{ checkout_cart_items }}">
+                                    <label><input name="billing_full_name" id="billing_full_name" class="account__login--input" placeholder="Full Name" type="text" required></label>
+                                    <label><input name="billing_email" id="billing_email" class="account__login--input" placeholder="Email Address" type="email" required></label>
+                                    <label><input name="billing_phone" id="billing_phone" class="account__login--input" placeholder="Phone Number" type="text" required></label>
+                                    <label><input name="billing_address_line1" id="billing_address_line1" class="account__login--input" placeholder="Address Line 1" type="text" required></label>
+                                    <label><input name="billing_address_line2" id="billing_address_line2"   class="account__login--input" placeholder="Address Line 2 (Optional)" type="text"></label>
+                                    <label><input name="billing_city" id="billing_city"  class="account__login--input" placeholder="City" type="text" required></label>
+                                    <label><input name="billing_state" id="billing_state"  class="account__login--input" placeholder="State" type="text" required></label>
+                                    <label><input name="billing_postal_code" id="billing_postal_code" o9 class="account__login--input" placeholder="Postal Code" type="text" required></label>
+                                    <label><input name="billing_country"  id="billing_country" class="account__login--input" placeholder="Country" type="text" value="India" required></label>
+                                    <div class="account__login--remember position__relative">
+                                                <input class="checkout__checkbox--input" id="use_different_shipping" type="checkbox">
+                                                <span class="checkout__checkbox--checkmark"></span>
+                                                <label class="checkout__checkbox--label login__remember--label" for="use_different_shipping" for="use_different_shipping">
+                                                    Ship to a different address?</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Shipping Address -->
+                        <div class="col" id="shipping-address-section" style="display: none;">
+                            <div class="account__login register">
+                                <div class="account__login--header mb-25">
+                                    <h2 class="account__login--header__title mb-10">Shipping Address</h2>
+                                    <p class="account__login--header__desc">Add shipping address if different than billing</p>
+                                </div>
+                                <div class="account__login--inner">
+                                    <label><input name="shipping_full_name" id="shipping_full_name"  class="account__login--input" placeholder="Full Name" type="text"></label>
+                                    <label><input name="shipping_email" id="shipping_email" class="account__login--input" placeholder="Email Address" type="email"></label>
+                                    <label><input name="shipping_phone" id="shipping_phone" class="account__login--input" placeholder="Phone Number" type="text"></label>
+                                    <label><input name="shipping_address_line1" id="shipping_address_line1" class="account__login--input" placeholder="Address Line 1" type="text"></label>
+                                    <label><input name="shipping_address_line2" id="shipping_address_line2" class="account__login--input" placeholder="Address Line 2 (Optional)" type="text"></label>
+                                    <label><input name="shipping_city" id="shipping_city" class="account__login--input" placeholder="City" type="text"></label>
+                                    <label><input name="shipping_state" id="shipping_state" class="account__login--input" placeholder="State" type="text"></label>
+                                    <label><input name="shipping_postal_code" id="shipping_postal_code" class="account__login--input" placeholder="Postal Code" type="text"></label>
+                                    <label><input name="shipping_country" id="shipping_country" class="account__login--input" placeholder="Country" type="text" value="India"></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-5">
+                    <button type="submit" class="primary__btn" id="continue-to-payment-button">Checkout</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+<script>
+    document.getElementById("use_different_shipping").addEventListener("change", function () {
+        const section = document.getElementById("shipping-address-section");
+        section.style.display = this.checked ? "block" : "none";
+    });
+</script>
+
+<!-- <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+    document.getElementById("continue-to-payment-button").addEventListener("click", function () {
+        var productId = document.getElementById('product-id').value;
+        var selectedColor = document.getElementById('color-id').value;
+        var selectedSize = document.getElementById('size-id').value;
+        var quantity = document.getElementById('quantity').value;
+        var productName = document.getElementById('product_name').value;
+        var checkoutCartItems = document.getElementById('checkout_cart_items').value;
+
+
+        // Billing address fields
+        const billing = {
+            full_name: document.getElementById("billing_full_name").value,
+            phone: document.getElementById("billing_phone").value,
+            email: document.getElementById("billing_email").value,
+            address_line1: document.getElementById("billing_address_line1").value,
+            address_line2: document.getElementById("billing_address_line2").value,
+            city: document.getElementById("billing_city").value,
+            state: document.getElementById("billing_state").value,
+            postal_code: document.getElementById("billing_postal_code").value,
+            country: document.getElementById("billing_country").value,
+            
+        };
+
+        const isShippingDifferent = document.getElementById("use_different_shipping").checked;
+        let shipping = billing; // default to billing if not different
+
+        if (isShippingDifferent) {
+            shipping = {
+                full_name: document.getElementById("shipping_full_name").value,
+                phone: document.getElementById("shipping_phone").value,
+                email: document.getElementById("shipping_email").value,
+                address_line1: document.getElementById("shipping_address_line1").value,
+                address_line2: document.getElementById("shipping_address_line2").value,
+                city: document.getElementById("shipping_city").value,
+                state: document.getElementById("shipping_state").value,
+                postal_code: document.getElementById("shipping_postal_code").value,
+                country: document.getElementById("shipping_country").value,
+            };
+        }
+
+        if (!selectedColor || !selectedSize) {
+            alert("Please select color and size before buying.");
+            return;
+        }
+
+        fetch("{% url 'create_razorpay_order' %}", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": "{{ csrf_token }}",
+            },
+            body: JSON.stringify({
+                product_id: productId,
+                quantity: quantity,
+                selectedColor: selectedColor,
+                selectedSize: selectedSize,
+                billing_address: billing,
+                shipping_address: shipping,
+            })
+        })
+        .then(response => {
+            if (response.status === 403) {
+                alert("You must be logged in to buy.");
+                window.location.href = "{% url 'user_login' %}?next={{ request.path }}";
+                return;
+            }
+            return response.json();
+        })
+        .then(data => {
+            if (!data || !data.razorpay_order_id || !data.amount) {
+                alert("Invalid order response.");
+                return;
+            }
+
+            const options = {
+                "key": "{{ RAZORPAY_KEY_ID }}",
+                "amount": data.amount, 
+                "currency": "INR",
+                "name": "ShopIQ",
+                "description": productName,
+                "order_id": data.razorpay_order_id,
+                "handler": function (response) {
+                    window.location.href = `/users/payment/success/?order_id=${data.order_id}&payment_id=${response.razorpay_payment_id}`;
+                },
+                "prefill": {
+                    "email": "{{ request.user.email }}",
+                },
+                "theme": {
+                    "color": "#3399cc"
+                }
+            };
+            const rzp = new Razorpay(options);
+            rzp.open();
+        })
+        .catch(err => {
+            alert("Something went wrong.");
+            console.error(err);
+        });
+    });
+</script> -->
+
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<!-- <script>
+document.getElementById("continue-to-payment-button").addEventListener("click", function () {
+    const productId = document.getElementById('product-id')?.value;
+    const selectedColor = document.getElementById('color-id')?.value;
+    const selectedSize = document.getElementById('size-id')?.value;
+    const quantity = document.getElementById('quantity')?.value;
+    const productName = document.getElementById('product_name')?.value || 'Cart Checkout';
+    const checkoutCartItems = document.getElementById('checkout_cart_items')?.value;
+
+    // Billing address fields
+    const billing = {
+        full_name: document.getElementById("billing_full_name").value,
+        phone: document.getElementById("billing_phone").value,
+        email: document.getElementById("billing_email").value,
+        address_line1: document.getElementById("billing_address_line1").value,
+        address_line2: document.getElementById("billing_address_line2").value,
+        city: document.getElementById("billing_city").value,
+        state: document.getElementById("billing_state").value,
+        postal_code: document.getElementById("billing_postal_code").value,
+        country: document.getElementById("billing_country").value,
+    };
+
+    // Shipping address fields
+    const isShippingDifferent = document.getElementById("use_different_shipping").checked;
+    let shipping = billing;
+
+    if (isShippingDifferent) {
+        shipping = {
+            full_name: document.getElementById("shipping_full_name").value,
+            phone: document.getElementById("shipping_phone").value,
+            email: document.getElementById("shipping_email").value,
+            address_line1: document.getElementById("shipping_address_line1").value,
+            address_line2: document.getElementById("shipping_address_line2").value,
+            city: document.getElementById("shipping_city").value,
+            state: document.getElementById("shipping_state").value,
+            postal_code: document.getElementById("shipping_postal_code").value,
+            country: document.getElementById("shipping_country").value,
+        };
+    }
+
+    let requestData = {
+        billing_address: billing,
+        shipping_address: shipping,
+    };
+
+    if (productId) {
+        // Single product "Buy Now" case
+        if (!selectedColor || !selectedSize) {
+            alert("Please select color and size before buying.");
+            return;
+        }
+        requestData.product_id = productId;
+        requestData.quantity = quantity;
+        requestData.selectedColor = selectedColor;
+        requestData.selectedSize = selectedSize;
+    } else {
+        // Cart-based checkout
+        if (!checkoutCartItems) {
+            alert("Your cart is empty.");
+            return;
+        }
+        requestData.cart_items = checkoutCartItems;
+    }
+
+    fetch("{% url 'create_razorpay_order' %}", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "X-CSRFToken": "{{ csrf_token }}",
+        },
+        body: JSON.stringify(requestData),
+    })
+    .then(response => {
+        if (response.status === 403) {
+            alert("You must be logged in to buy.");
+            window.location.href = "{% url 'user_login' %}?next={{ request.path }}";
+            return;
+        }
+        return response.json();
+    })
+    .then(data => {
+        if (!data || !data.razorpay_order_id || !data.amount) {
+            alert("Invalid order response.");
+            return;
+        }
+
+        const options = {
+            key: "{{ RAZORPAY_KEY_ID }}",
+            amount: data.amount,
+            currency: "INR",
+            name: "ShopIQ",
+            description: productName,
+            order_id: data.razorpay_order_id,
+            handler: function (response) {
+                window.location.href = `/users/payment/success/?order_id=${data.order_id}&payment_id=${response.razorpay_payment_id}`;
+            },
+            prefill: {
+                email: "{{ request.user.email }}",
+            },
+            theme: {
+                color: "#3399cc",
+            }
+        };
+
+        const rzp = new Razorpay(options);
+        rzp.open();
+    })
+    .catch(err => {
+        alert("Something went wrong.");
+        console.error(err);
+    });
+});
+</script> -->
+
+
+    <!-- End login section  -->
+
+
+
+
+
+
+
+{% endblock %}

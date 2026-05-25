@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>ShopIQ | Invoice</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f8f9fa; padding: 20px;">
+
+  <table width="100%" style="background-color: #ffffff; border-collapse: collapse; max-width: 800px; margin: auto; border: 1px solid #ddd;">
+    <tr>
+      <td style="padding: 20px; border-bottom: 1px solid #ddd;">
+        <h2 style="margin: 0; font-size: 24px; color: #333;">ShopIQ, Inc.</h2>
+        <p style="margin: 0; font-size: 14px; color: #555; float: right;">{{ current_date }}</p>
+      </td>
+    </tr>
+
+    <tr>
+      <td style="padding: 20px;">
+        <table width="100%" style="border-collapse: collapse;">
+          <tr>
+            <td style="vertical-align: top; width: 33%;">
+              <strong>From</strong><br>
+              Admin, Inc.<br>
+              795 Folsom Ave, Suite 600<br>
+              San Francisco, CA 94107<br>
+              Phone: (804) 123-5432<br>
+              Email: info@almasaeedstudio.com
+            </td>
+            <td style="vertical-align: top; width: 33%;">
+              <strong>To</strong><br>
+              {{ shipping_address.full_name }}<br>
+              {{ shipping_address.address_line1 }}<br>
+              {{ shipping_address.city }}, {{ shipping_address.state }} {{ shipping_address.postal_code }}<br>
+              Phone: {{ shipping_address.phone }}<br>
+              Email: {{ shipping_address.email }}
+            </td>
+            <td style="vertical-align: top; width: 33%;">
+              <b>Invoice #{{ order.id }}</b><br>
+              <b>Order ID:</b> {{ order.payment_id }}<br>
+              <b>Payment Due:</b> {{ order.created_at|date:"d/m/Y" }}<br>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+
+    <tr>
+      <td style="padding: 20px;">
+        <table width="100%" border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse; border: 1px solid #ddd; text-align: left;">
+          <thead style="background-color: #f2f2f2;">
+            <tr>
+              <th>Name</th>
+              <th>Size</th>
+              <th>Color</th>
+              <th>Price</th>
+              <th>Quantity</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in order_items %}
+            <tr>
+              <td>{{ item.product.name }}</td>
+              <td>{{ item.variation.size }}</td>
+              <td>{{ item.variation.color }}</td>
+              <td>₹{{ item.price|floatformat:2 }}</td>
+              <td>{{ item.quantity }}</td>
+              <td>₹{{ item.total_price|floatformat:2 }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </td>
+    </tr>
+
+    <tr>
+      <td style="padding: 20px;">
+        <table width="100%" style="border-collapse: collapse;">
+          <tr>
+            <td style="width: 50%; vertical-align: top;">
+              <p style="font-weight: bold; margin-bottom: 5px;">Payment Methods:</p>
+              Visa, Mastercard, American Express, PayPal
+            </td>
+            <td style="width: 50%; vertical-align: top;">
+              <table width="100%" border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse; border: 1px solid #ddd;">
+                <tr>
+                  <th style="width: 50%;">Subtotal:</th>
+                  <td>₹{{ subtotal|floatformat:2 }}</td>
+                </tr>
+                <tr>
+                  <th>Tax:</th>
+                  <td>₹{{ tax|floatformat:2 }}</td>
+                </tr>
+                <tr>
+                  <th>Shipping:</th>
+                  <td>₹{{ shipping|floatformat:2 }}</td>
+                </tr>
+                <tr>
+                  <th>Total:</th>
+                  <td><strong>₹{{ total_amount|floatformat:2 }}</strong></td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+
+  </table>
+
+</body>
+</html>

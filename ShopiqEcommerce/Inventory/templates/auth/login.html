@@ -1,0 +1,127 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+{% block content %}
+        <!-- Start breadcrumb section -->
+        <section class="breadcrumb__section breadcrumb__bg">
+            <div class="container">
+                <div class="row row-cols-1">
+                    <div class="col">
+                        <div class="breadcrumb__content text-center">
+                            <ul class="breadcrumb__content--menu d-flex justify-content-center">
+                                <li class="breadcrumb__content--menu__items"><a href="{% url 'home' %}">Home</a></li>
+                                <li class="breadcrumb__content--menu__items"><span>Login</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End breadcrumb section -->
+         {% comment %} Display the messages {% endcomment %}
+        {% if messages %}
+            <div class="alert alert-success" role="alert">
+                {% for message in messages %}
+                    {{ message }}
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% comment %}  message tag ends here  {% endcomment %}
+        <div class="d-flex justify-content-center py-5 mt-5 mb-5">
+            <div class="container">
+                <div class="login__section--inner">
+                    <div class="row justify-content-center">
+                        <form method="POST" class="col-md-6 col-lg-6">
+                            {% csrf_token %}
+                            <div class="account__login">
+                                <div class="account__login--header mb-25 text-center">
+                                    <h2 class="account__login--header__title mb-10">Login</h2>
+                                    <p class="account__login--header__desc">Login if you are a returning customer.</p>
+                                </div>
+                                <div class="account__login--inner">
+                                    <label>
+                                        <input class="account__login--input" placeholder="Email Address" name="email" type="email" value="{{ form.email.value|default:'' }}">
+                                    </label>
+                                    <span class="account__login--forgot text-danger ">{{ form.email.errors|striptags }}</span>
+                                    <label>
+                                        <input class="account__login--input" placeholder="Password" type="password" name="password">
+                                    </label>
+                                    <span class="account__login--forgot text-danger">{{ form.password.errors|striptags }}</span>
+
+                                    <div class="account__login--remember__forgot mb-15 d-flex justify-content-between align-items-center">
+                                        <div class="account__login--remember position__relative">
+                                            <input class="checkout__checkbox--input" id="check1" name="remember" type="checkbox">
+                                            <span class="checkout__checkbox--checkmark"></span>
+                                            <label class="checkout__checkbox--label login__remember--label" for="check1">Remember me</label>
+                                        </div>
+                                        <a class="account__login--forgot" href="{% url 'forgot_password' %}">Forgot Your Password?</a>
+                                    </div>
+
+                                    <button class="account__login--btn primary__btn w-100 mb-3" type="submit">Login</button>
+
+                                    <div class="account__login--divide text-center">
+                                        <span class="account__login--divide__text">OR</span>
+                                    </div>
+
+                                    <div class="account__social d-flex justify-content-center mb-15">
+                                        <a class="account__social--link facebook mx-2" href="{% url 'facebook_authenticate' %}">Facebook</a>
+                                        <a class="account__social--link google mx-2" href="{% url 'google_authenticate' %}">Google</a>
+                                    </div>
+
+                                    <p class="account__login--signup__text text-center">
+                                        Don’t have an account?
+                                        <a href="{% url 'user_signup' %}">Sign up now</a>
+                                    </p>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Start shipping section -->
+        <section class="shipping__section">
+            <div class="container">
+                <div class="shipping__inner style2 d-flex">
+                    <div class="shipping__items style2 d-flex align-items-center">
+                        <div class="shipping__icon">  
+                            <img src="{% static 'auth/assets/img/other/shipping1.webp' %}" alt="icon-img">
+                        </div>
+                        <div class="shipping__content">
+                            <h2 class="shipping__content--title h3">Free Shipping</h2>
+                            <p class="shipping__content--desc">Free shipping over $100</p>
+                        </div>
+                    </div>
+                    <div class="shipping__items style2 d-flex align-items-center">
+                        <div class="shipping__icon">  
+                            <img src="{% static 'auth/assets/img/other/shipping2.webp" alt="icon-img' %}">
+                        </div>
+                        <div class="shipping__content">
+                            <h2 class="shipping__content--title h3">Support 24/7</h2>
+                            <p class="shipping__content--desc">Contact us 24 hours a day</p>
+                        </div>
+                    </div>
+                    <div class="shipping__items style2 d-flex align-items-center">
+                        <div class="shipping__icon">  
+                            <img src="{% static 'auth/assets/img/other/shipping3.webp' %}" alt="icon-img">
+                        </div>
+                        <div class="shipping__content">
+                            <h2 class="shipping__content--title h3">100% Money Back</h2>
+                            <p class="shipping__content--desc">You have 30 days to Return</p>
+                        </div>
+                    </div>
+                    <div class="shipping__items style2 d-flex align-items-center">
+                        <div class="shipping__icon">  
+                            <img src="{% static 'auth/assets/img/other/shipping4.webp' %}" alt="icon-img">
+                        </div>
+                        <div class="shipping__content">
+                            <h2 class="shipping__content--title h3">Payment Secure</h2>
+                            <p class="shipping__content--desc">We ensure secure payment</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End shipping section -->
+{% endblock %}

@@ -1,0 +1,387 @@
+{% extends "inventory/layouts/base.html" %}
+{% load static %}
+{% load humanize %}
+{% block content %}
+  <link rel="stylesheet" href="{% static 'adminlte/plugins/fontawesome-free/css/all.min.css' %}">
+  <!-- Ionicons -->
+  <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+  <!-- daterange picker -->
+  <link rel="stylesheet" href="{% static 'adminlte/plugins/daterangepicker/daterangepicker.css' %}">
+  <!-- iCheck for checkboxes and radio inputs -->
+  <link rel="stylesheet" href="{% static 'adminlte/plugins/icheck-bootstrap/icheck-bootstrap.min.css' %}">
+  <!-- Bootstrap Color Picker -->
+  <link rel="stylesheet" href="{% static 'adminlte/plugins/bootstrap-colorpicker/css/bootstrap-colorpicker.min.css' %}">
+  <!-- Tempusdominus Bbootstrap 4 -->
+  <link rel="stylesheet" href="{% static 'adminlte/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css' %}">
+  <!-- Select2 -->
+  <link rel="stylesheet" href="{% static 'adminlte/plugins/select2/css/select2.min.css' %}">
+  <link rel="stylesheet" href="{% static 'adminlte/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css' %}">
+  <!-- Bootstrap4 Duallistbox -->
+  <link rel="stylesheet" href="{% static 'adminlte/plugins/bootstrap4-duallistbox/bootstrap-duallistbox.min.css' %}">
+  <!-- Theme style -->
+  <link rel="stylesheet" href="{% static 'adminlte/dist/css/adminlte.min.css' %}">
+  <!-- Google Font: Source Sans Pro -->
+  <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
+  <!-- Content Wrapper. Contains page content -->
+  <div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1>Add Product</h1>
+          </div>
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="#">Home</a></li>
+              <li class="breadcrumb-item active">Inventory</li>
+            </ol>
+          </div>
+        </div>
+      </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+      <form method="post" enctype="multipart/form-data" id="product-form" onsubmit="return validateForm()">
+        <!-- SELECT2 EXAMPLE -->  
+          {% csrf_token %}
+          <div id="product-cards-container">
+              <div class="card card-default product-card">
+                  <div class="card-header">
+                      <div class="form-group">
+                          <label>Products</label>
+                          <select class="main-category" name="product" class="form-control select2" style="width: 100%;" onchange="getProductVariations(this)" data-url="{% url 'inventory:get_product_variations' %}">
+                              <option value="">Select Product</option>
+                              {% for product in products %}
+                              <option value="{{ product.id }}">{{ product.name|title }}</option>
+                              {% endfor %}
+                          </select>
+                      </div>
+                  </div>
+                  <!-- /.card-header -->
+                  <div class="card-body p-0">
+                      <table class="table table-sm">
+                          <thead>
+                              <tr>
+                                  <th style="width: 10px">#</th>
+                                  <th>Available Size</th>
+                                  <th>Available Color</th>
+                                  <th>Available Stock</th>
+                                  <th>Price</th>
+                                  <th>Select quantity</th>
+                                  <th style="width: 40px">Select Product</th>
+                              </tr>
+                          </thead>
+                          <tbody class="variation-table-body">
+                              <tr><td colspan="6">No data available</td></tr>
+                          </tbody>
+                      </table>
+                  </div>
+                  <div class="card-footer d-flex justify-content-end">
+                      <button type="button" class="btn btn-danger" onclick="removeProductCard(this)">Remove Product</button>
+                  </div>
+                  <!-- /.card-body -->
+              </div>
+          </div>
+          <div class="card-footer">
+              <button type="button" class="btn btn-primary " onclick="addProductCard()">Add Product</button>
+          </div>
+
+          <div class="card card-default" id="address-details-section">
+            <div class="card-header">
+              <h3 class="card-title">Add Address Details</h3>
+              <div class="card-tools">
+                <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                  <i class="fas fa-minus"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <div class="row">
+                <!-- Full Name -->
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" class="form-control" name="full_name" placeholder="Enter full name" required>
+                  </div>
+                </div>
+
+                <!-- Phone -->
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Phone</label>
+                    <input type="text" class="form-control" name="phone" placeholder="Enter phone number" required>
+                  </div>
+                </div>
+
+                <!-- Email -->
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" class="form-control" name="email" placeholder="Enter email address" required>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <!-- Address Line 1 -->
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Address Line 1</label>
+                    <input type="text" class="form-control" name="address_line1" placeholder="Enter address line 1" required>
+                  </div>
+                </div>
+
+                <!-- Address Line 2 -->
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Address Line 2</label>
+                    <input type="text" class="form-control" name="address_line2" placeholder="Enter address line 2 (optional)" required>
+                  </div>
+                </div>
+
+                <!-- City -->
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>City</label>
+                    <input type="text" class="form-control" name="city" placeholder="Enter city" required>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <!-- State -->
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>State</label>
+                    <input type="text" class="form-control" name="state" placeholder="Enter state" required>
+                  </div>
+                </div>
+
+                <!-- Postal Code -->
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Postal Code</label>
+                    <input type="text" class="form-control" name="postal_code" placeholder="Enter postal code" required>
+                  </div>
+                </div>
+
+                <!-- Country -->
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Country</label>
+                    <input type="text" class="form-control" name="country" value="India" placeholder="Enter country" required>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer d-flex justify-content-end">
+              <button type="submit" class="btn btn-success ">Submit</button>
+          </div>
+
+      </form>
+      </div><!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+  </div>
+  <!-- /.content-wrapper -->
+ 
+<!-- jQuery -->
+
+<!-- jQuery -->
+<script src="{% static 'adminlte/plugins/jquery/jquery.min.js' %}"></script>
+<!-- Bootstrap 4 -->
+<script src="{% static 'adminlte/plugins/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+<!-- Select2 -->
+
+<script src="{% static 'adminlte/plugins/select2/js/select2.full.min.js' %}"></script>
+<!-- Bootstrap 4 -->
+<!-- Bootstrap4 Duallistbox -->
+<script src="{% static 'adminlte/plugins/bootstrap4-duallistbox/jquery.bootstrap-duallistbox.min.js' %}"></script>
+<!-- InputMask -->
+<script src="{% static 'adminlte/plugins/moment/moment.min.js' %}"></script>
+<script src="{% static 'adminlte/plugins/inputmask/min/jquery.inputmask.bundle.min.js' %}"></script>
+<!-- date-range-picker -->
+<script src="{% static 'adminlte/plugins/daterangepicker/daterangepicker.js' %}"></script>
+<!-- bootstrap color picker -->
+<script src="{% static 'adminlte/plugins/bootstrap-colorpicker/js/bootstrap-colorpicker.min.js' %}"></script>
+<!-- Tempusdominus Bootstrap 4 -->
+<script src="{% static 'adminlte/plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js' %}"></script>
+<!-- Bootstrap Switch -->
+<script src="{% static 'adminlte/plugins/bootstrap-switch/js/bootstrap-switch.min.js' %}"></script>
+<!-- AdminLTE App -->
+<script src="{% static 'adminlte/dist/js/adminlte.min.js' %}"></script>
+<!-- AdminLTE for demo purposes -->
+<script src="{% static 'adminlte/plugins/dist/js/demo.js' %}"></script>
+<!-- Page script -->
+<script src="{% static 'js/admin/inventory.js' %}"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+  $(function () {
+    //Initialize Select2 Elements
+    $('.select2').select2()
+
+    //Initialize Select2 Elements
+    $('.select2bs4').select2({
+      theme: 'bootstrap4'
+    })
+
+    //Datemask dd/mm/yyyy
+    $('#datemask').inputmask('dd/mm/yyyy', { 'placeholder': 'dd/mm/yyyy' })
+    //Datemask2 mm/dd/yyyy
+    $('#datemask2').inputmask('mm/dd/yyyy', { 'placeholder': 'mm/dd/yyyy' })
+    //Money Euro
+    $('[data-mask]').inputmask()
+
+    //Date range picker
+    $('#reservationdate').datetimepicker({
+        format: 'L'
+    });
+    //Date range picker
+    $('#reservation').daterangepicker()
+    //Date range picker with time picker
+    $('#reservationtime').daterangepicker({
+      timePicker: true,
+      timePickerIncrement: 30,
+      locale: {
+        format: 'MM/DD/YYYY hh:mm A'
+      }
+    })
+    //Date range as a button
+    $('#daterange-btn').daterangepicker(
+      {
+        ranges   : {
+          'Today'       : [moment(), moment()],
+          'Yesterday'   : [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+          'Last 7 Days' : [moment().subtract(6, 'days'), moment()],
+          'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+          'This Month'  : [moment().startOf('month'), moment().endOf('month')],
+          'Last Month'  : [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+        },
+        startDate: moment().subtract(29, 'days'),
+        endDate  : moment()
+      },
+      function (start, end) {
+        $('#reportrange span').html(start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY'))
+      }
+    )
+
+    //Timepicker
+    $('#timepicker').datetimepicker({
+      format: 'LT'
+    })
+    
+    //Bootstrap Duallistbox
+    $('.duallistbox').bootstrapDualListbox()
+
+    //Colorpicker
+    $('.my-colorpicker1').colorpicker()
+    //color picker with addon
+    $('.my-colorpicker2').colorpicker()
+
+    $('.my-colorpicker2').on('colorpickerChange', function(event) {
+      $('.my-colorpicker2 .fa-square').css('color', event.color.toString());
+    });
+
+    $("input[data-bootstrap-switch]").each(function(){
+      $(this).bootstrapSwitch('state', $(this).prop('checked'));
+    });
+
+  })
+</script>
+
+<script>
+function getSelectedProductIds() {
+    return Array.from(document.querySelectorAll('.main-category'))
+        .map(select => select.value)
+        .filter(val => val !== '');
+}
+
+function updateAllDropdowns() {
+    const selectedIds = getSelectedProductIds();
+    document.querySelectorAll('.main-category').forEach(select => {
+        const currentValue = select.value;
+        Array.from(select.options).forEach(option => {
+            // Don't disable the option if it's currently selected in this select
+            if (option.value === "") return;
+            option.disabled = selectedIds.includes(option.value) && option.value !== currentValue;
+        });
+    });
+}
+
+function addProductCard() {
+    const container = document.getElementById('product-cards-container');
+
+    // Get all selected product IDs
+    const selectedIds = getSelectedProductIds();
+
+    // Build options with disabling
+    let productOptions = `<option value="">Select Product</option>`;
+      {% for product in products %}
+          productOptions += `<option value="{{ product.id }}" ${selectedIds.includes("{{ product.id }}") ? 'disabled' : ''}>
+              {{ product.name|title }}
+          </option>`;
+      {% endfor %}
+
+    const cardHTML = `
+        <div class="card card-default product-card">
+            <div class="card-header">
+                <div class="form-group">
+                    <label>Products</label>
+                    <select class="main-category form-control select2" name="product"
+                            style="width: 100%;" onchange="getProductVariations(this)"
+                            data-url="{% url 'inventory:get_product_variations' %}">
+                        ${productOptions}
+                    </select>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th style="width: 10px">#</th>
+                            <th>Available Size</th>
+                            <th>Available Color</th>
+                            <th>Available Stock</th>
+                            <th>Price</th>
+                            <th>Select Quantity</th>
+                            <th style="width: 40px">Select Product</th>
+                        </tr>
+                    </thead>
+                    <tbody class="variation-table-body">
+                        <tr><td colspan="7">No data available</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="card-footer d-flex justify-content-end">
+                <button type="button" class="btn btn-danger" onclick="removeProductCard(this)">Remove Product</button>
+            </div>
+        </div>
+    `;
+
+    container.insertAdjacentHTML('beforeend', cardHTML);
+
+    // Re-run select disabling logic
+    updateAllDropdowns();
+}
+
+function removeProductCard(button) {
+    const productCard = button.closest('.product-card');
+    if (productCard) {
+        productCard.remove();
+        updateAllDropdowns();  // Refresh disables after removal
+    }
+}
+</script>
+
+
+
+
+
+{% endblock %}

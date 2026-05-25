@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reset Your Password</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f7f7f7; color: #333; padding: 20px;">
+        <div style="line-height: 1.6;">
+            <p>Hi {{ user.first_name }},</p>
+            <p>We received a request to reset your password.</p>
+            <p>Use the OTP below to reset it:</p>
+            <div style="text-align: center; margin-top: 20px;">
+                <h2 style="background-color: #4CAF50; color: white; padding: 15px 25px; text-align: center; text-decoration: none; display: inline-block; font-size: 16px; border-radius: 5px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">{{ otp }}</h2>
+            </div>
+            <p>If you didn't request a password reset, please ignore this email or contact support if you have questions.</p>
+            <p>Thank and regards</p>
+            <p>AJJU bagwan</p>
+        </div>
+    </div>
+    
+</body>
+</html>

@@ -1,0 +1,848 @@
+{% extends "inventory/layouts/base.html" %}
+{% load static %}
+{% load humanize %}
+{% block content %}
+  <link rel="stylesheet" href="{% static 'adminlte/plugins/fontawesome-free/css/all.min.css' %}">
+  <!-- Ionicons -->
+  <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+  <!-- daterange picker -->
+  <link rel="stylesheet" href="{% static 'adminlte/plugins/daterangepicker/daterangepicker.css' %}">
+  <!-- iCheck for checkboxes and radio inputs -->
+  <link rel="stylesheet" href="{% static 'adminlte/plugins/icheck-bootstrap/icheck-bootstrap.min.css' %}">
+  <!-- Bootstrap Color Picker -->
+  <link rel="stylesheet" href="{% static 'adminlte/plugins/bootstrap-colorpicker/css/bootstrap-colorpicker.min.css' %}">
+  <!-- Tempusdominus Bbootstrap 4 -->
+  <link rel="stylesheet" href="{% static 'adminlte/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css' %}">
+  <!-- Select2 -->
+  <link rel="stylesheet" href="{% static 'adminlte/plugins/select2/css/select2.min.css' %}">
+  <link rel="stylesheet" href="{% static 'adminlte/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css' %}">
+  <!-- Bootstrap4 Duallistbox -->
+  <link rel="stylesheet" href="{% static 'adminlte/plugins/bootstrap4-duallistbox/bootstrap-duallistbox.min.css' %}">
+  <!-- Theme style -->
+  <link rel="stylesheet" href="{% static 'adminlte/dist/css/adminlte.min.css' %}">
+  <!-- Google Font: Source Sans Pro -->
+  <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
+  <!-- Content Wrapper. Contains page content -->
+  <div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1>Add Product</h1>
+          </div>
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="#">Home</a></li>
+              <li class="breadcrumb-item active">Add Product</li>
+            </ol>
+          </div>
+        </div>
+      </div><!-- /.container-fluid -->
+    </section>
+      {% comment %} Display the messages {% endcomment %}
+      {% if messages %}
+      <div id="alert-message" class="alert alert-success text-center w-100" role="alert">
+          {% for message in messages %}
+              {{ message }}
+          {% endfor %}
+      </div>
+      {% endif %}
+      {% comment %}  message tag ends here  {% endcomment %}
+    <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+      <form method="post" enctype="multipart/form-data" id="product-form">
+        <!-- SELECT2 EXAMPLE -->  
+          {% csrf_token %}
+        <div class="card card-default">
+          <div class="card-header">
+            <h3 class="card-title">Add the product details</h3>
+
+            <div class="card-tools">
+              <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus"></i></button>
+            </div>
+          </div>
+          <!-- /.card-header -->
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label>Product Category</label>
+                  <select id="main-category" name="categories" class="form-control select2" style="width: 100%;" onchange="getSubcategories()" data-url="{% url 'inventory:get_subcategories' %}">
+                    {% for category in main_category %}
+                    <option id="{{ category.id }}" value="{{ category.id }}">{{ category.name|title }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Product Name:</label>
+                  <input type="text"  name="name" id="productName" class="form-control" placeholder="Enter product name..">
+                </div>
+                
+              </div>
+              <!-- /.col -->
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label>Product SubCategory:</label>
+                  <select id="sub-category"  name="categories" class="select2" multiple="multiple" data-placeholder="Select Sub-Category" style="width: 100%;">
+
+                  </select>
+                </div>
+                <!-- /.form-group -->
+                <div class="form-group">
+                  <label>Quantity:</label>
+                  <input type="text" name="total_quantity" id="total_quantity" class="form-control" placeholder="Enter Total product quantity">
+                </div>
+                <!-- /.form-group -->
+              </div>
+              <!-- /.col -->
+              <!-- /.col -->
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label>Product Type:</label>
+                  <select class="form-control select2" name="product_type" style="width: 100%;" id="product-type" onchange="toggleSpecSection()">
+                    <option value="">-- Select Product Type --</option>
+                    <option value="clothing">Clothing</option>
+                    <option value="electronics">Electronics</option>
+                    <option value="medicine">Medicine</option>
+                  </select>
+                </div>
+                <!-- /.form-group -->
+                <div class="form-group">
+                  <label>Description</label>
+                  <textarea class="form-control" rows="3" placeholder="Enter ..." name="description" id="description"></textarea>
+                </div>
+                <!-- /.form-group -->
+              </div>
+              <!-- /.col -->
+            </div>
+            <!-- /.row -->
+            <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Base Price:</label>
+                <input type="text" class="form-control" name="base_price" id="base_price" placeholder="Enter base price..">
+              </div>
+            </div>
+            <div class="col-md-6">                
+              <div class="form-group">
+                <label>Discount Price:</label>
+                <input type="text" name="discount_price" id="discount_price" class="form-control" placeholder="Enter discount price..">
+              </div>
+            </div>
+            </div>
+            <div class="row">
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label>Show Seller Address:</label>
+                  <div class="form-group clearfix">
+                    <div class="icheck-primary d-inline">
+                      <input type="checkbox" id="show_seller_address" name="show_seller_address">
+                      <label for="show_seller_address">Check to show Seller address</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label>GST Charges:</label>
+                  <input type="text" class="form-control" name="gst_charge" id="gst_charge" placeholder="Enter GST charge..">
+                </div>
+              </div>
+              <div class="col-md-4">                
+                <div class="form-group">
+                  <label>Shipping Charges:</label>
+                  <input type="text" name="shipping_charge" id="shipping_charge" class="form-control" placeholder="Enter shipping charge..">
+                </div>
+              </div>
+              <!-- <div class="col-md-4">                
+                <div class="form-group">
+                  <label>Show Seller A:</label>
+                  <input type="text" name="shipping_charge" id="shipping_charge" class="form-control" placeholder="Enter shipping charge..">
+                </div>
+              </div> -->
+            </div>
+            <!-- /.row -->
+          </div>
+        </div>
+          <!-- Product image detail section -->
+          <div class="card card-default">
+            <div class="card-header">
+              <h3 class="card-title">Product Image Details:</h3>
+
+              <div class="card-tools">
+                <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus"></i></button>
+                
+              </div>
+            </div>
+            <!-- /.card-header -->
+            <div class="card-body">
+              <!-- Container for all rows -->
+              <div id="image-rows">
+                <!-- Static First Row -->
+                <div class="row image-row">
+                  <div class="col-md-3">
+                    <div class="form-group">
+                      <label for="colorImage0">Color Image</label>
+                      <div class="input-group">
+                        <div class="custom-file">
+                          <input type="file" class="custom-file-input" id="colorImage0" name="color_image[]">
+                          <label class="custom-file-label">Choose file</label>
+                        </div>
+                        <div class="input-group-append">
+                          <span class="input-group-text">Upload</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-3">
+                    <div class="form-group">
+                      <label>Image color:</label>
+                      <input list="custom-options" name="image_color[]" class="form-control" />
+                      <datalist id="custom-options">
+                        {% for colors in product_color %}
+                        <option value="{{ colors.name|title }}">
+                        {% endfor %}
+                      </datalist>
+                    </div>
+                  </div>
+
+                  <div class="col-md-3">
+                    <div class="form-group">
+                      <label>Main Image:</label>
+                      <div class="form-group clearfix">
+                        <div class="icheck-primary d-inline">
+                          <input type="checkbox" id="main_image_checkbox" name="is_main_image[]">
+                          <label for="main_image_checkbox">Use as main image</label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-3 d-flex align-items-end">
+                    <div class="form-group w-100">
+                      <label class="d-block">Action:</label>
+                      <button type="button" class="btn btn-outline-primary btn-sm w-100" onclick="addProductImageRow()">Add Row</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- /.card -->
+
+          <!-- Product variations -->
+          <div class="card card-default">
+            <div class="card-header">
+              <h3 class="card-title">Product Variations:</h3>
+
+              <div class="card-tools">
+                <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus"></i></button>
+                
+              </div>
+            </div>
+            <!-- /.card-header -->
+          <div class="card-body">
+            <!-- Container to hold all rows -->
+            <div id="variant-rows">
+              <!-- Static initial row (not deletable) -->
+              <div class="row variant-row mb-3">
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Product Size:</label>
+                    <input list="size-options" name="product_size[]" class="form-control" />
+                    <datalist id="size-options">
+                        {% for size in product_size %}
+                        <option value="{{ size.name|title }}">
+                        {% endfor %}
+                    </datalist>
+                  </div>
+                </div>
+
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Color:</label>
+                    <input list="color-options" name="product_color[]" class="form-control" />
+                    <datalist id="color-options">
+                        {% for colors in product_color %}
+                        <option value="{{ colors.name|title }}">
+                        {% endfor %}
+                    </datalist>
+                  </div>
+                </div>
+
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Stock/Available Quantity:</label>
+                    <input type="text" name="quantity[]" class="form-control" placeholder="Enter quantity">
+                  </div>
+                </div>
+
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label>Price:</label>
+                    <input type="text" name="price[]" class="form-control" placeholder="Enter price">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Add Row Button -->
+            <div class="row">
+              <div class="col-md-12">
+                <div class="form-group float-right">
+                  <button type="button" onclick="addVariantRow()" class="btn btn-outline-primary btn-lg float-end">Add Row</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <!-- Medicine details section -->         
+          <div class="card card-default" id="medicine-details-section" style="display: none;">
+            <div class="card-header">
+              <h3 class="card-title">Add Medicine details</h3>
+
+              <div class="card-tools">
+                <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus"></i></button>
+              </div>
+            </div>
+            <!-- /.card-header -->
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Manufacturer:</label>
+                    <input type="text" class="form-control" placeholder="Enter manufacturer name..">
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Dosage:</label>
+                    <input type="text" class="form-control" placeholder="Enter manufacturer name..">
+                  </div>
+                </div>  
+              </div>
+              <!-- /.row -->
+              <div class="row">
+                <div class="col-md-6"> 
+                <div class="form-group">
+                  <label>Expiry Date:</label>
+                    <div class="input-group date" id="reservationdate" data-target-input="nearest">
+                        <input type="text" class="form-control datetimepicker-input" data-target="#reservationdate"/>
+                        <div class="input-group-append" data-target="#reservationdate" data-toggle="datetimepicker">
+                            <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                <div class="col-md-6">                
+                    <div class="form-group">
+                      <label>Prescription:</label>
+                      <div class="form-group clearfix">
+                        <div class="icheck-primary d-inline">
+                          <input type="checkbox" name="is_prescription_required">
+                          <label>Prescription Required</label>
+                        </div>
+                      </div>
+                    </div>
+                </div>
+              </div>
+              <!-- /.row -->
+            </div>
+          </div>
+
+          <!-- Clothing details section -->         
+          <div class="card card-default"  id="clothing-details-section" style="display: none;">
+            <div class="card-header">
+              <h3 class="card-title">Add Clothing details</h3>
+
+              <div class="card-tools">
+                <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus"></i></button>
+              </div>
+            </div>
+            <!-- /.card-header -->
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Gender</label>
+                    <select class="form-control select2" style="width: 100%;" name="gender">
+                      <option>Male</option>
+                      <option>Female</option>
+                      <option>Unisex</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Material:</label>
+                    <input type="text" class="form-control" placeholder="Enter product material.." name="material">
+                  </div>
+                  
+                </div>
+                <!-- /.col -->
+                <div class="col-md-6">
+                  <!-- /.form-group -->
+                  <div class="form-group">
+                    <label>Brand:</label>
+                    <input type="text" class="form-control" placeholder="Enter product material.." name="clothing_brand">
+                  </div>
+                  <div class="form-group">
+                    <label>Care Instruction: </label>
+                    <textarea class="form-control" rows="3" placeholder="Enter ..." name="care_instructions"></textarea>
+                  </div>
+                </div>
+                <!-- /.col -->
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Electronic details section -->         
+          <div class="card card-default" id="electronics-details-section" style="display: none;">
+            <div class="card-header">
+              <h3 class="card-title">Add Electronic Product details</h3>
+
+              <div class="card-tools">
+                <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus"></i></button>
+              </div>
+            </div>
+            <!-- /.card-header -->
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Brand:</label>
+                    <input type="text" name="brand" class="form-control" placeholder="Enter product brand..">
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Model Number:</label>
+                    <input type="text" class="form-control" name="model_number" placeholder="Enter Model Number..">
+                  </div>
+                 </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+
+          <!-- Product Specification -->
+          <div class="card card-default" id="product-specification-section" style="display: none;">
+            <div class="card-header">
+              <h3 class="card-title">Product Specification</h3>
+              <input type="hidden" name="specifications_json" id="specifications-json">
+              <div class="card-tools">
+                <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus"></i></button>
+              </div>
+            </div>
+            <!-- Add specification field -->
+            <div class="card-body">
+            <div id="specification-container">
+              <div class="main-section">
+                <div class="form-group">
+                  <label>Main Section Heading:</label>
+                  <input type="text" class="form-control main-heading" name="main_heading[]" placeholder="Enter main section heading">
+                </div>
+                <div class="sub-section">
+                  <div class="form-row d-flex align-items-end mb-2">
+                    <div class="col">
+                      <label>Subheading:</label>
+                      <input type="text" name="sub_key[]" class="form-control sub-key" placeholder="Subheading key">
+                    </div>
+                    <div class="col">
+                      <label>Value:</label>
+                      <input type="text" name="sub_value[]" class="form-control sub-value" placeholder="Value">
+                    </div>
+                    <div class="col-auto">
+                      <button type="button" class="btn btn-danger btn-sm remove-sub-row">Remove</button>
+                    </div>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-outline-success btn-sm add-sub-row">+ Add Subheading</button>
+                <hr>
+              </div>
+            </div>
+            <button type="button" class="btn btn-outline-primary btn-lg mt-3" id="add-main-section">+ Add New Main Section</button>
+            <button type="submit" id='save-specifications' class="btn btn-success mt-3">Save</button>
+            </div>
+          </div>
+        <!-- /.row -->
+      </form>
+      </div><!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+  </div>
+  <!-- /.content-wrapper -->
+ 
+<!-- jQuery -->
+
+<!-- jQuery -->
+<script src="{% static 'adminlte/plugins/jquery/jquery.min.js' %}"></script>
+<!-- Bootstrap 4 -->
+<script src="{% static 'adminlte/plugins/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+<!-- Select2 -->
+
+<script src="{% static 'adminlte/plugins/select2/js/select2.full.min.js' %}"></script>
+<!-- Bootstrap 4 -->
+<!-- Bootstrap4 Duallistbox -->
+<script src="{% static 'adminlte/plugins/bootstrap4-duallistbox/jquery.bootstrap-duallistbox.min.js' %}"></script>
+<!-- InputMask -->
+<script src="{% static 'adminlte/plugins/moment/moment.min.js' %}"></script>
+<script src="{% static 'adminlte/plugins/inputmask/min/jquery.inputmask.bundle.min.js' %}"></script>
+<!-- date-range-picker -->
+<script src="{% static 'adminlte/plugins/daterangepicker/daterangepicker.js' %}"></script>
+<!-- bootstrap color picker -->
+<script src="{% static 'adminlte/plugins/bootstrap-colorpicker/js/bootstrap-colorpicker.min.js' %}"></script>
+<!-- Tempusdominus Bootstrap 4 -->
+<script src="{% static 'adminlte/plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js' %}"></script>
+<!-- Bootstrap Switch -->
+<script src="{% static 'adminlte/plugins/bootstrap-switch/js/bootstrap-switch.min.js' %}"></script>
+<!-- AdminLTE App -->
+<script src="{% static 'adminlte/dist/js/adminlte.min.js' %}"></script>
+<!-- AdminLTE for demo purposes -->
+<script src="{% static 'adminlte/plugins/dist/js/demo.js' %}"></script>
+<!-- Page script -->
+<script src="{% static 'js/admin/addProduct.js' %}"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+  $(function () {
+    //Initialize Select2 Elements
+    $('.select2').select2()
+
+    //Initialize Select2 Elements
+    $('.select2bs4').select2({
+      theme: 'bootstrap4'
+    })
+
+    //Datemask dd/mm/yyyy
+    $('#datemask').inputmask('dd/mm/yyyy', { 'placeholder': 'dd/mm/yyyy' })
+    //Datemask2 mm/dd/yyyy
+    $('#datemask2').inputmask('mm/dd/yyyy', { 'placeholder': 'mm/dd/yyyy' })
+    //Money Euro
+    $('[data-mask]').inputmask()
+
+    //Date range picker
+    $('#reservationdate').datetimepicker({
+        format: 'L'
+    });
+    //Date range picker
+    $('#reservation').daterangepicker()
+    //Date range picker with time picker
+    $('#reservationtime').daterangepicker({
+      timePicker: true,
+      timePickerIncrement: 30,
+      locale: {
+        format: 'MM/DD/YYYY hh:mm A'
+      }
+    })
+    //Date range as a button
+    $('#daterange-btn').daterangepicker(
+      {
+        ranges   : {
+          'Today'       : [moment(), moment()],
+          'Yesterday'   : [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+          'Last 7 Days' : [moment().subtract(6, 'days'), moment()],
+          'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+          'This Month'  : [moment().startOf('month'), moment().endOf('month')],
+          'Last Month'  : [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+        },
+        startDate: moment().subtract(29, 'days'),
+        endDate  : moment()
+      },
+      function (start, end) {
+        $('#reportrange span').html(start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY'))
+      }
+    )
+
+    //Timepicker
+    $('#timepicker').datetimepicker({
+      format: 'LT'
+    })
+    
+    //Bootstrap Duallistbox
+    $('.duallistbox').bootstrapDualListbox()
+
+    //Colorpicker
+    $('.my-colorpicker1').colorpicker()
+    //color picker with addon
+    $('.my-colorpicker2').colorpicker()
+
+    $('.my-colorpicker2').on('colorpickerChange', function(event) {
+      $('.my-colorpicker2 .fa-square').css('color', event.color.toString());
+    });
+
+    $("input[data-bootstrap-switch]").each(function(){
+      $(this).bootstrapSwitch('state', $(this).prop('checked'));
+    });
+
+  })
+</script>
+
+
+<!-- <script>
+document.getElementById("product-form").onsubmit = function(event) {
+    // Get form elements
+    const productName = document.getElementById("productName").value.trim();
+    const totalQuantity = document.getElementById("total_quantity").value.trim();
+    const basePrice = document.getElementById("base_price").value.trim();
+    const discountPrice = document.getElementById("discount_price").value.trim();
+    const productType = document.getElementById("product-type").value;
+
+    // Validate main product details
+    if (!productName) {
+        alert("Product Name is required.");
+        event.preventDefault();
+        return false;
+    }
+    
+    if (!totalQuantity || isNaN(totalQuantity) || totalQuantity <= 0) {
+        alert("Please enter a valid total quantity.");
+        event.preventDefault();
+        return false;
+    }
+
+    if (!basePrice || isNaN(basePrice) || parseFloat(basePrice) < 0) {
+        alert("Please enter a valid base price.");
+        event.preventDefault();
+        return false;
+    }
+
+    if (discountPrice && (isNaN(discountPrice) || parseFloat(discountPrice) < 0)) {
+        alert("Please enter a valid discount price.");
+        event.preventDefault();
+        return false;
+    }
+
+    if (!productType) {
+        alert("Please select a Product Type.");
+        event.preventDefault();
+        return false;
+    }
+
+    // Validate product images
+    const imageRows = document.querySelectorAll('.image-row');
+    let imageValid = true;
+    imageRows.forEach((row, index) => {
+        const colorImage = row.querySelector(`input[name="color_image[]"]`).files.length;
+        const imageColor = row.querySelector(`input[name="image_color[]"]`).value.trim();
+
+        if (colorImage === 0) {
+            alert(`Color Image is required for row ${index + 1}.`);
+            imageValid = false;
+            return;
+        }
+
+        if (!imageColor) {
+            alert(`Image Color is required for row ${index + 1}.`);
+            imageValid = false;
+            return;
+        }
+    });
+
+    if (!imageValid) {
+        event.preventDefault();
+        return false;
+    }
+
+    // Validate product variations
+    const variantRows = document.querySelectorAll('.variant-row');
+    let totalStock = 0;
+    let variationValid = true;
+
+    variantRows.forEach((row, index) => {
+        const productSize = row.querySelector(`input[name="product_size[]"]`).value.trim();
+        const productColor = row.querySelector(`input[name="product_color[]"]`).value.trim();
+        const quantity = row.querySelector(`input[name="quantity[]"]`).value.trim();
+        const price = row.querySelector(`input[name="price[]"]`).value.trim();
+
+        if (!productSize) {
+            alert(`Product Size is required for variation ${index + 1}.`);
+            variationValid = false;
+            return;
+        }
+
+        if (!productColor) {
+            alert(`Product Color is required for variation ${index + 1}.`);
+            variationValid = false;
+            return;
+        }
+
+        if (!quantity || isNaN(quantity) || quantity <= 0) {
+            alert(`Valid Stock Quantity is required for variation ${index + 1}.`);
+            variationValid = false;
+            return;
+        }
+
+        if (!price || isNaN(price) || parseFloat(price) < 0) {
+            alert(`Valid Price is required for variation ${index + 1}.`);
+            variationValid = false;
+            return;
+        }
+
+        totalStock += parseInt(quantity);
+    });
+
+    if (!variationValid) {
+        event.preventDefault();
+        return false;
+    }
+
+    // Validate total stock against total quantity
+    if (totalStock > totalQuantity) {
+        alert("Total stock quantity of all variations cannot exceed the total quantity specified.");
+        event.preventDefault();
+        return false;
+    }
+
+    return true; // Allow form submission if all checks pass
+};
+</script> -->
+
+
+
+<script>
+document.getElementById("product-form").onsubmit = function(event) {
+    // ==================== 1. Inject Specifications JSON ====================
+    const mainSections = document.querySelectorAll('.main-section');
+    const specs = {};
+
+    mainSections.forEach(section => {
+        const mainHeading = section.querySelector('.main-heading').value.trim();
+        if (mainHeading) {
+            specs[mainHeading] = {};
+            const subRows = section.querySelectorAll('.form-row');
+            subRows.forEach(row => {
+                const key = row.querySelector('.sub-key')?.value.trim();
+                const value = row.querySelector('.sub-value')?.value.trim();
+                if (key && value) {
+                    specs[mainHeading][key] = value;
+                }
+            });
+        }
+    });
+
+    document.getElementById('specifications-json').value = JSON.stringify(specs);
+
+    // ==================== 2. Validate Main Product Details ====================
+    const productName = document.getElementById("productName").value.trim();
+    const totalQuantity = document.getElementById("total_quantity").value.trim();
+    const basePrice = document.getElementById("base_price").value.trim();
+    const discountPrice = document.getElementById("discount_price").value.trim();
+    const productType = document.getElementById("product-type").value;
+
+    if (!productName) {
+        alert("Product Name is required.");
+        event.preventDefault();
+        return false;
+    }
+
+    if (!totalQuantity || isNaN(totalQuantity) || totalQuantity <= 0) {
+        alert("Please enter a valid total quantity.");
+        event.preventDefault();
+        return false;
+    }
+
+    if (!basePrice || isNaN(basePrice) || parseFloat(basePrice) < 0) {
+        alert("Please enter a valid base price.");
+        event.preventDefault();
+        return false;
+    }
+
+    if (discountPrice && (isNaN(discountPrice) || parseFloat(discountPrice) < 0)) {
+        alert("Please enter a valid discount price.");
+        event.preventDefault();
+        return false;
+    }
+
+    if (!productType) {
+        alert("Please select a Product Type.");
+        event.preventDefault();
+        return false;
+    }
+
+    // ==================== 3. Validate Product Images ====================
+    const imageRows = document.querySelectorAll('.image-row');
+    let imageValid = true;
+    imageRows.forEach((row, index) => {
+        const colorImage = row.querySelector(`input[name="color_image[]"]`).files.length;
+        const imageColor = row.querySelector(`input[name="image_color[]"]`).value.trim();
+
+        if (colorImage === 0) {
+            alert(`Color Image is required for row ${index + 1}.`);
+            imageValid = false;
+            return;
+        }
+
+        if (!imageColor) {
+            alert(`Image Color is required for row ${index + 1}.`);
+            imageValid = false;
+            return;
+        }
+    });
+
+    if (!imageValid) {
+        event.preventDefault();
+        return false;
+    }
+
+    // ==================== 4. Validate Variations ====================
+    const variantRows = document.querySelectorAll('.variant-row');
+    let totalStock = 0;
+    let variationValid = true;
+
+    variantRows.forEach((row, index) => {
+        const productSize = row.querySelector(`input[name="product_size[]"]`).value.trim();
+        const productColor = row.querySelector(`input[name="product_color[]"]`).value.trim();
+        const quantity = row.querySelector(`input[name="quantity[]"]`).value.trim();
+        const price = row.querySelector(`input[name="price[]"]`).value.trim();
+
+        if (!productSize) {
+            alert(`Product Size is required for variation ${index + 1}.`);
+            variationValid = false;
+            return;
+        }
+
+        if (!productColor) {
+            alert(`Product Color is required for variation ${index + 1}.`);
+            variationValid = false;
+            return;
+        }
+
+        if (!quantity || isNaN(quantity) || quantity <= 0) {
+            alert(`Valid Stock Quantity is required for variation ${index + 1}.`);
+            variationValid = false;
+            return;
+        }
+
+        if (!price || isNaN(price) || parseFloat(price) < 0) {
+            alert(`Valid Price is required for variation ${index + 1}.`);
+            variationValid = false;
+            return;
+        }
+
+        totalStock += parseInt(quantity);
+    });
+
+    if (!variationValid) {
+        event.preventDefault();
+        return false;
+    }
+
+    // ==================== 5. Validate Total Stock ====================
+    if (totalStock > parseInt(totalQuantity)) {
+        alert("Total stock quantity of all variations cannot exceed the total quantity specified.");
+        event.preventDefault();
+        return false;
+    }
+
+    return true; // Everything is valid, proceed to submit
+};
+</script>
+
+
+{% endblock %}

@@ -1,0 +1,10 @@
+<!-- inventory/products/invoice_email.html -->
+<p>Dear {{ order.user.get_full_name }},</p>
+
+<p>Thank you for your order. Please find your invoice attached.</p>
+
+<p>Order ID: {{ order.id }}<br>
+Date: {{ current_date }}<br>
+Total: ₹{{ total_amount }}</p>
+
+<p>Regards,<br>Your Store Team</p>
